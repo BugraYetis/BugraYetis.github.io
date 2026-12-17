@@ -120,8 +120,22 @@ window.PROJECTS = [
       "assets/photobooth/3.jpg",
       "assets/photobooth/4.jpg",
       "assets/photobooth/5.jpg",
-      "assets/photobooth/6.jpg"
+      "assets/photobooth/6.jpg",
+      "assets/photobooth-v2/1.jpg",
+      "assets/photobooth-v2/2.jpg",
+      "assets/photobooth-v2/3.jpg",
+      "assets/photobooth-v2/4.jpg",
+      "assets/photobooth-v2/5.jpg",
+      "assets/photobooth-v2/6.jpg",
+      "assets/photobooth-v2/7.jpg",
+      "assets/photobooth-v2/8.jpg"
     ],
+    "v2": {
+      "title": "Photobooth v2 — MAE Fun Booth",
+      "desc": "Photobooth'un yeni sürümü, iPad'i markalı bir etkinlik fotoğraf kabinine dönüştürüyor. Etkinlik stüdyosunda her etkinliğin adı, renkleri, logoları ve arka planları ayrı tutuluyor; zip ya da klasörden otomatik doldurulabiliyor. Misafir canlı önizlemede arka planın önüne yerleştiriliyor ya da görselin içindeki bir pencerede görünüyor. USB ile bağlanan Sony a6500 veya iPad kamerasıyla çekim, emoji ve metin katmanları, DNP yazıcıdan ve AirPrint ile baskı, AirDrop ve her telefona QR kodla indirme destekleniyor. Ekip ayarları misafirlere kilitli; booth sayacı çekilen ve basılan fotoğrafları etkinlik bazında gösteriyor, 5 dakika boş kalınca \"Tap to start\" ekranı geliyor.",
+      "tags": ["iPadOS 17+", "Sony a6500 (USB)", "Canlı Arka Plan Değiştirme", "DNP Baskı", "AirPrint", "AirDrop", "QR ile İndirme", "Event Studio", "Booth Sayacı"],
+      "from": 6
+    },
     "platform": "iPadOS"
   },
   {
@@ -705,6 +719,108 @@ window.PROJECTS = [
     ],
     "url": "https://beny.com.tr/",
     "cover": "assets/covers/beny.jpg"
+  },
+  {
+    "id": "chimp",
+    "name": "Chimp Mailer",
+    "subtitle": "PDF'ten Kişisel Mail Otomasyonu",
+    "category": "Otomasyon",
+    "desc": "Firmalara tek tek mail hazırlama işini kolaylaştırmak için geliştirdiğim, şifreyle korunan web paneli. Amacı; her firmaya özel yazılmış metinleri tek bir PDF'ten okuyup ayrı mail taslaklarına çevirmek, gönderimi düzenli ve kontrollü yapmak ve kimin yanıt verdiğini tek ekranda göstermek. Hiçbir mail kendiliğinden gitmiyor: taslaklar önce kontrol edilip düzenleniyor, onaylananlar kuyruğa alınıyor. Sistem günlük limit, çalışma saatleri ve rastgele aralıklarla gönderiyor, aynı adrese tekrar göndermeyi engelliyor. Gelen kutusunu okuyarak yanıtları, otomatik yanıtları ve geri dönen mailleri ayırıyor; SPF, DKIM ve DMARC kontrolüyle maillerin spam'e düşme riskini azaltmaya yardımcı oluyor. Ekran görüntülerindeki veriler örnektir.",
+    "tags": [
+      "PHP",
+      "JavaScript",
+      "SQLite",
+      "PDF.js",
+      "SMTP / IMAP",
+      "Cron",
+      "SPF / DKIM / DMARC"
+    ],
+    "platform": "Web Paneli",
+    "media": [
+      {
+        "img": "assets/chimp/1.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/chimp/2.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/chimp/3.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/chimp/4.jpg",
+        "fit": true
+      }
+    ],
+    "cover": "assets/covers/chimp.jpg"
+  },
+  {
+    "id": "event-studio",
+    "name": "Event Studio",
+    "subtitle": "Etkinlik Fotoğraf Otomasyonu",
+    "category": "Yapım Aşamasında",
+    "desc": "LUMA Studio proje adıyla tasarladığım, etkinlik fotoğrafçıları ve prodüksiyon ekipleri için AI destekli fotoğraf işleme ve teslimat platformu. Hedef; etkinlik başına yaklaşık 3.000 fotoğrafı kuyruk tabanlı ve kaldığı yerden devam edebilen bir akışla içe aktarmak, bulanık ve benzer kareleri işaretlemek, doğal renk presetleriyle toplu düzenlemek ve korumalı bir müşteri galerisiyle teslim etmek. Otomasyon önemli seçimlerde kullanıcı onayı istiyor, orijinal fotoğraflara dokunmuyor. Proje tasarım ve geliştirme aşamasında; görsel prototip ekranıdır, aşağıdaki teknolojiler planlanan mimariyi gösterir.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Tauri 2 / Rust",
+      "NestJS",
+      "PostgreSQL",
+      "Redis / BullMQ",
+      "Python / OpenCV",
+      "S3 Depolama"
+    ],
+    "status": "wip",
+    "platform": "Web + Masaüstü · Yapım aşamasında",
+    "media": [
+      {
+        "img": "assets/event-studio/1.jpg",
+        "fit": true
+      }
+    ],
+    "cover": "assets/covers/event-studio.jpg"
+  },
+  {
+    "id": "mae-panel",
+    "name": "MAE Ziyaretçi Paneli",
+    "subtitle": "Site Analizi & Yönetim",
+    "category": "Yönetim Paneli",
+    "desc": "MAE Reklam Ajansı'nın web sitesi mae.com.tr için geliştirdiğim, şifreli girişli ziyaretçi analizi ve yönetim paneli. Oturum, tekil ziyaretçi, ortalama aktif süre ve tıklama sayılarını canlı takip ediyor; ziyaretçilerin nereden geldiğini, hangi bölümleri gezdiğini, cihaz, dil ve kampanya bilgilerini gruplayarak gösteriyor. Her ziyarete davranışına göre bir skor vererek potansiyel müşterileri öne çıkarıyor, ziyaret detayında hareket geçmişini adım adım listeliyor. Saatlik grafik, arama, bot filtresi ve Excel çıktısı içeriyor. Ekran görüntülerindeki kişisel veriler gizlenmiştir.",
+    "tags": [
+      "Yönetim Paneli",
+      "Ziyaretçi Analizi",
+      "Canlı Takip",
+      "Müşteri Skoru",
+      "UTM Kampanya",
+      "Excel Çıktısı",
+      "Bot Filtresi"
+    ],
+    "platform": "Web Paneli",
+    "media": [
+      {
+        "img": "assets/mae-panel/1.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/mae-panel/2.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/mae-panel/3.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/mae-panel/4.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/mae-panel/5.jpg",
+        "fit": true
+      }
+    ],
+    "cover": "assets/covers/mae-panel.jpg"
   }
 ];
 
@@ -809,6 +925,12 @@ window.CARTRIDGES = [
     line: 'İstanbul\'dan bir streetwear markası. Kapüşonumu giydim bile.' },
   { id: 'beny', label: 'Beny Burger', glyph: 'BB', color: '#f59e0b',
     line: 'Bir burger kafenin dijital menüsü. Ekranım yağlanmasın diye peçete hazır.' },
+  { id: 'chimp', label: 'Chimp Mailer', glyph: 'CM', color: '#ffb347',
+    line: 'Bu bir posta maymunu! PDF\'i veriyorsun, her firmaya ayrı mail hazırlıyor. Muzla çalışıyor sanırım.' },
+  { id: 'event-studio', label: 'Event Studio', glyph: 'ES', color: '#a855f7',
+    line: 'Binlerce etkinlik fotoğrafını düzenleyecek bir stüdyo! Daha yapım aşamasında ama pozumu şimdiden verdim.' },
+  { id: 'mae-panel', label: 'MAE Panel', glyph: 'VP', color: '#c9793f',
+    line: 'mae.com.tr\'nin kontrol odası! Kim nereden gelmiş, neye bakmış hepsi burada. Ben sadece kartuşlara bakıyorum.' },
   { id: 'contact', kind: 'contact', cover: 'assets/covers/contact.jpg', label: 'İletişim', glyph: '@', color: '#7ee081',
     line: 'Buğra\'ya ulaşmak mı istiyorsun? Bu kartuş seni direkt hatta bağlar.' }
 ];

@@ -396,7 +396,7 @@
   function slideHTML(item, alt) {
     if (typeof item === 'string') return `<img src="${esc(item)}" alt="${esc(alt)}">`;
     if (item.video) return `<video src="${esc(item.video)}" poster="${esc(item.img)}" autoplay muted loop playsinline></video>`;
-    return `<img src="${esc(item.img)}" alt="${esc(alt)}">`;
+    return `<img src="${esc(item.img)}" alt="${esc(alt)}"${item.fit ? ' style="object-fit:contain"' : ''}>`;
   }
 
   // innerHTML ile eklenen videolar her tarayıcıda kendiliğinden başlamıyor
@@ -452,7 +452,7 @@
       slides && slides.length > 1 ? btnA('Sonraki görsel', 'href="#" data-next-shot') : '';
 
     return `
-      <div class="g-visual">${visual}</div>
+      <div class="g-visual"${p.v2 ? ' style="align-self:start"' : ''}>${visual}</div>
       <div class="g-info">
         <span class="g-cat">${esc(p.platform || p.category)}</span>
         ${p.status === 'wip' ? '<span class="g-cat g-cat--wip">● Geliştiriliyor</span>' : ''}
@@ -461,6 +461,10 @@
         <p class="g-desc">${esc(p.desc)}</p>
         ${p.offline ? '<p class="g-offline">⚠ Bu projenin canlı sitesine şu an ulaşılamıyor.</p>' : ''}
         ${tags(p.tags)}
+        ${p.v2 ? `<h3 class="g-h">${esc(p.v2.title)}</h3>
+        <p class="g-desc">${esc(p.v2.desc)}</p>
+        ${tags(p.v2.tags)}
+        <p class="g-desc"><button type="button" class="g-copy" data-shot="${p.v2.from}">v2 görsellerini göster</button></p>` : ''}
         <div class="g-actions">${primary}${btnB}</div>
       </div>`;
   }
@@ -607,7 +611,10 @@
     const t = e.target.closest('[data-eject],[data-shot],[data-next-shot],[data-copy]');
     if (!t) return;
     if (t.hasAttribute('data-eject')) return eject();
-    if (t.hasAttribute('data-shot')) return showShot(+t.dataset.shot);
+    if (t.hasAttribute('data-shot')) {
+      if (t.matches('.g-copy')) $('#shot').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return showShot(+t.dataset.shot);
+    }
     if (t.hasAttribute('data-next-shot')) { e.preventDefault(); return showShot(shotIdx + 1); }
     if (t.hasAttribute('data-copy')) {
       navigator.clipboard?.writeText(t.dataset.copy).then(() => {
