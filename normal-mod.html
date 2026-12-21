@@ -133,6 +133,7 @@
       color: #fff; background: var(--grad); cursor: pointer;
       transition: transform .2s, box-shadow .2s;
     }
+    .nav-giris { display: none; }   /* yalnızca telefonda */
     .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(108,99,255,.4); }
     @media (max-width: 1280px) { .nav-links { gap: 1.4rem; } .nav-links a { font-size: .76rem; letter-spacing: 1px; } }
 
@@ -798,9 +799,6 @@
       .is-side .mobile-detail-tags { justify-content: flex-start; }
     }
 
-    /* KVKK butonu solda durduğu için telefonda KAYDIR yazısı sağda */
-    @media (max-width: 700px) { .scroll-ind { left: auto !important; right: 24px; transform: none !important; } }
-
     /* Image lightbox (clicking a screenshot) */
     .img-lightbox {
       position: fixed; inset: 0;
@@ -1244,6 +1242,39 @@
       .edu-grid { grid-template-columns: 1fr; }
     }
 
+    /* ===== TELEFON ===== */
+    @media (max-width: 700px) {
+      nav { gap: .5rem; }
+      .nav-giris {
+        display: inline-flex; align-items: center; margin-left: auto;
+        padding: .6rem .9rem; border-radius: 8px; white-space: nowrap;
+        font-size: .82rem; font-weight: 600; line-height: normal; text-decoration: none; color: var(--text);
+        background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.35);
+      }
+      .nav-giris:active { background: rgba(108,99,255,.3); }
+      .nav-cta { padding: .65rem .95rem; }
+
+      /* fotoğraf ortada, KAYDIR butonların altında ve ortada */
+      #hero { padding: 6rem 1.5rem 9.2rem; gap: 1.6rem; }
+      .hero-photo { margin: 0 auto; width: 152px; }
+      .hero-chip--bottom { right: auto; left: 50%; bottom: 8%; transform: translateX(-50%); }
+      .hero-badge { margin-bottom: 1.2rem; }
+      .hero-title { margin-bottom: 1.2rem; }
+      .hero-desc { margin-bottom: 1.6rem; }
+      .scroll-ind { bottom: 5rem; }
+      .scroll-line { height: 32px; }
+
+      /* beceri kutularından sonra boşluk kalmadan çalışma geçmişine geç */
+      .tech-pills { display: none; }
+
+      /* dar ekranda kartlar sağa taşmasın */
+      .skills-grid, .mobile-apps-grid, .projects-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 370px) {
+      nav { padding-left: 1rem; padding-right: 1rem; }
+      .nav-giris, .nav-cta { font-size: .74rem; padding-left: .7rem; padding-right: .7rem; }
+    }
+
     /* ===== LOADER ===== */
     /* ===== MARQUEE ===== */
     .marquee-wrap {
@@ -1312,6 +1343,7 @@
       <li><a href="#education">Eğitim</a></li>
       <li><a href="#contact">İletişim</a></li>
     </ul>
+    <a class="nav-giris" href="./" aria-label="Mod seçme ekranına dön">← Giriş</a>
     <button type="button" class="nav-cta" data-iletisim>Benimle İletişime Geç</button>
   </nav>
 
