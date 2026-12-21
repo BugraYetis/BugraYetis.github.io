@@ -1,0 +1,33 @@
+# Panelin veri tabanı az kullanım yüzünden duraklatılmasın diye iki günde bir küçük bir sorgu gönderir.
+# Hiçbir kaydı okumaz, eklemez, değiştirmez veya silmez.
+name: Paneli uyanık tut
+
+on:
+  schedule:
+    - cron: '23 6 */2 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  sorgu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Veri tabanına sorgu gönder
+        run: |
+          set -euo pipefail
+          ayar=$(curl -fsS --retry 3 --max-time 20 https://bugrayetis.github.io/backend-config.js)
+          url=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' <<< "$ayar" | sed -n 1p)
+          key=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' <<< "$ayar" | sed -n 1p)
+          cevap=$(curl -fsS --retry 5 --retry-all-errors --retry-delay 10 --max-time 20 -H "apikey: $key" "$url/rest/v1/rpc/is_panel_owner")
+          echo "Cevap: $cevap"
+          [ "$cevap" = "false" ]
+
+      # GitHub, 60 gün değişiklik olmayan repolarda zamanlanmış görevleri kapatır; bu adım açık tutar.
+      - name: Zamanlamayı açık tut
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/panel-uyanik-tut.yml/enable"
