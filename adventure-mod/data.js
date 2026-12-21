@@ -632,8 +632,12 @@ window.PROJECTS = [
       "Contact Form 7",
       "Responsive"
     ],
-    "url": "https://kristoff.studio/",
-    "offline": true,
+    "media": [
+      { "img": "assets/kristoff/1.jpg", "fit": true },
+      { "img": "assets/kristoff/2.jpg", "fit": true },
+      { "img": "assets/kristoff/3.jpg", "fit": true },
+      { "img": "assets/kristoff/4.jpg", "fit": true }
+    ],
     "cover": "assets/covers/kristoff-studio.jpg"
   },
   {

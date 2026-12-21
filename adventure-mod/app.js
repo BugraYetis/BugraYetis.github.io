@@ -382,7 +382,7 @@
 
   /* ================= OYUN EKRANI ================= */
   const btnA = (label, attrs = '') => `<a class="g-btn g-btn--a" ${attrs}><kbd>A</kbd>${esc(label)}</a>`;
-  const btnB = `<button type="button" class="g-btn g-btn--b" data-eject><kbd>B</kbd>Çıkar</button>`;
+  const btnB = `<button type="button" class="g-btn g-btn--b" data-eject><kbd>B</kbd><span class="g-eject" aria-hidden="true">⏏&#xFE0E;</span>Kartuşu Çıkar</button>`;
   const tags = list => `<ul class="g-tags">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
 
   // iframe içinde açılmayı engelleyen siteler

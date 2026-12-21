@@ -911,9 +911,12 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 }
 .g-btn--a kbd { background: var(--coral); color: #4a1510; }
 /* Çıkar: kolay görünsün diye kırmızı */
-.g-btn--b { background: #d92f3a; border-color: #ff7a80; color: #fff; font-weight: 700; box-shadow: 0 4px 0 #7d141c, 0 0 22px rgba(255,70,80,.35); }
-.g-btn--b:hover { background: #ec3f4a; border-color: #ffb3b6; }
-.g-btn--b:active { box-shadow: 0 1px 0 #7d141c; }
+.g-btn.g-btn--b { height: 56px; padding-right: 26px; background: #ff1f30; border-color: #ff9a9f; color: #fff; font-size: 18px; font-weight: 700; box-shadow: 0 5px 0 #8c0d18, 0 0 26px rgba(255,40,55,.55); animation: ejectGlow 2.2s ease-in-out infinite; }
+.g-eject { font-family: var(--mono); font-size: 20px; line-height: 1; }
+@keyframes ejectGlow { 50% { box-shadow: 0 5px 0 #8c0d18, 0 0 42px rgba(255,40,55,.95); } }
+@media (prefers-reduced-motion: reduce) { .g-btn.g-btn--b { animation: none; } }
+.g-btn.g-btn--b:hover { background: #ff4452; border-color: #fff; }
+.g-btn.g-btn--b:active { animation: none; box-shadow: 0 1px 0 #8c0d18; }
 .g-btn--b kbd { background: #fff; color: #b01e28; }
 .g-btn--v { padding: 0 22px; font-family: var(--mono); font-weight: 700; }
 .g-btn--v.on { background: var(--c); border-color: var(--c); color: #17121f; font-weight: 700; }
@@ -1128,6 +1131,7 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 @media (hover: none) and (pointer: coarse) {
   .g-btn kbd { display: none; }
   .g-btn { padding: 0 20px; }
+  .g-btn.g-btn--b { padding: 0 24px; }
 }
 
 /* içerik ya da mini oyun açıkken KVKK butonu gizli */
