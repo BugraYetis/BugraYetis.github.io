@@ -30,10 +30,23 @@
     { x1: 1110, x2: 1490, y: 440 },   // alt raf
     { x1: 40,   x2: 500,  y: 676 }    // masa
   ];
-  const FLOOR_MIN = 790, FLOOR_MAX = 985;
+  // telefonda BYTE'ın iki yanındaki raf ve sehpalar
+  const SURFACES_M = [
+    { x1: 574, x2: 672,  y: 560 }, { x1: 574, x2: 672,  y: 690 },
+    { x1: 928, x2: 1026, y: 560 }, { x1: 928, x2: 1026, y: 690 }
+  ];
+  const mobile = matchMedia('(max-width: 760px)');
+  const dialogEl = document.getElementById('dialog');
   const GRAVITY = 2600;
 
   const toSvg = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+
+  // zemin aralığı; telefonda eşyalar diyalog kutusunun arkasına düşmesin
+  function floorRange() {
+    if (!mobile.matches) return [790, 985];
+    const y = toSvg(0, dialogEl.getBoundingClientRect().top - 22).y;
+    return [y - 14, y];
+  }
 
   const props = [...svg.querySelectorAll('.prop')].map(el => {
     // bbox'u oda koordinatlarına çevir (raftakiler kaydırılmış bir grubun içinde)
@@ -43,7 +56,7 @@
       el, name: el.dataset.name,
       b: { x: bb.x + m.e, y: bb.y + m.f, w: bb.width, h: bb.height, cx: bb.x + bb.width / 2, cy: bb.y + bb.height / 2 },
       x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0,
-      state: 'rest', floorY: FLOOR_MIN, hitDone: false
+      state: 'rest', floorY: 790, hitDone: false
     };
   });
 
@@ -95,8 +108,9 @@
 
       // duvarlar
       const left = p.b.x + p.x, right = left + p.b.w;
-      if (left < 0)       { p.x = -p.b.x;              p.vx = Math.abs(p.vx) * .5; }
-      if (right > 1600)   { p.x = 1600 - p.b.x - p.b.w; p.vx = -Math.abs(p.vx) * .5; }
+      const wl = mobile.matches ? toSvg(0, 0).x : 0, wr = mobile.matches ? toSvg(innerWidth, 0).x : 1600;
+      if (left < wl)      { p.x = wl - p.b.x;           p.vx = Math.abs(p.vx) * .5; }
+      if (right > wr)     { p.x = wr - p.b.x - p.b.w;   p.vx = -Math.abs(p.vx) * .5; }
 
       // BYTE'ın kafasına düştü mü?
       if (!p.hitDone && overlapsByte(p)) {
@@ -114,7 +128,7 @@
       const now = bottom(p), cx = centerX(p);
       if (p.vy > 0) {
         // eğik duran kitabın bbox'u raftan biraz taşıyor, o yüzden küçük bir tolerans
-        const s = SURFACES.find(s => prevBottom <= s.y + 12 && now >= s.y && cx > s.x1 && cx < s.x2);
+        const s = (mobile.matches ? SURFACES_M : SURFACES).find(s => prevBottom <= s.y + 12 && now >= s.y && cx > s.x1 && cx < s.x2);
         if (s) land(p, s.y);
         else if (now >= p.floorY) land(p, p.floorY);
       }
@@ -146,6 +160,9 @@
 
   /* ---- sürükleme ---- */
   let drag = null;
+
+  // telefonda tarayıcı dokunuşu kaydırma sanıp iptal etmesin
+  svg.addEventListener('touchstart', e => { if (e.target.closest('.prop')) e.preventDefault(); }, { passive: false });
 
   svg.addEventListener('pointerdown', e => {
     const el = e.target.closest('.prop');
@@ -187,12 +204,14 @@
       p.vy = -620;
       p.vr = (Math.random() - .5) * 260;
     } else {
+      if (e.timeStamp - drag.lt > 90) drag.vx = drag.vy = 0;   // bekletip bırakınca savrulmasın, düz düşsün
       p.vx = Math.max(-1600, Math.min(1600, drag.vx));
       p.vy = Math.max(-1600, Math.min(1600, drag.vy));
       p.vr = p.vx * .15;
     }
     // zemindeyse olduğu derinlikte kalsın, havadaysa zemine düşsün
-    p.floorY = Math.min(FLOOR_MAX, Math.max(FLOOR_MIN, bottom(p)));
+    const [fMin, fMax] = floorRange();
+    p.floorY = Math.min(fMax, Math.max(fMin, bottom(p)));
     p.state = reduceMotion ? 'settle' : 'fall';
     drag = null;
     wake();

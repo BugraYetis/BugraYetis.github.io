@@ -798,6 +798,9 @@
       .is-side .mobile-detail-tags { justify-content: flex-start; }
     }
 
+    /* KVKK butonu solda durduğu için telefonda KAYDIR yazısı sağda */
+    @media (max-width: 700px) { .scroll-ind { left: auto !important; right: 24px; transform: none !important; } }
+
     /* Image lightbox (clicking a screenshot) */
     .img-lightbox {
       position: fixed; inset: 0;
@@ -3543,7 +3546,7 @@
     }
   </script>
   <script src="backend-config.js"></script>
-  <script src="iletisim.js" data-page="normal"></script>
+  <script src="iletisim.js?v=4" data-page="normal"></script>
 
 </body>
 </html>

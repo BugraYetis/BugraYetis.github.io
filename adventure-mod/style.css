@@ -47,6 +47,7 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   pointer-events: none;   /* sadece PC oyunları ve eşyalar tıklanır */
+  touch-action: none;
 }
 
 /* PC ekranındaki oyunlar */
@@ -61,6 +62,9 @@ a { color: inherit; }
 .pc-game .pc-tile { transition: stroke-width .2s ease; }
 .pc-game:hover, .pc-game:focus-visible { transform: translateY(-3px) scale(1.06); filter: brightness(1.3); }
 .pc-game:hover .pc-tile, .pc-game:focus-visible .pc-tile { stroke-width: 3; }
+
+/* yalnızca telefonda görünen mobilya ve eşyalar */
+.m-only { visibility: hidden; }
 
 /* sürüklenebilir eşyalar */
 .room .prop { pointer-events: auto; cursor: grab; touch-action: none; transition: filter .2s ease; }
@@ -263,6 +267,10 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
   animation: bob 1s ease-in-out infinite;
 }
 @keyframes bob { 50% { transform: translate(-50%, 5px); } }
+.cart { touch-action: none; }
+.rack.is-sliding .cart { transition: opacity .2s ease, filter .3s ease; }
+.cart.is-pulled { cursor: grabbing; }
+.cart.is-pulled::after { display: none; }
 .cart.is-gone { opacity: 0 !important; pointer-events: none; }
 
 /* uçan kartuş (takma animasyonu) */
@@ -433,8 +441,7 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
   color: var(--cream);
 }
 .pad__btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0e0a14; }
-.pad__btn--a { background: var(--coral); border-color: #ff9488; color: #4a1510; }
-.pad__btn--b { background: var(--sky);   border-color: #9adcff; color: #10384d; }
+.pad__btn--a { flex: 1.6; font-weight: 700; background: var(--coral); border-color: #ff9488; color: #4a1510; }
 
 @media (hover: none) and (pointer: coarse) {
   .hint-keys { display: none; }
@@ -1113,31 +1120,55 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
   .game__inner:has(.g-phone, .g-photo, .g-level, .g-mailbox) .g-tags { justify-content: flex-start; }
 }
 
+/* dokunmatikte A / B tuşu yok */
+@media (hover: none) and (pointer: coarse) {
+  .g-btn kbd { display: none; }
+  .g-btn { padding: 0 20px; }
+}
+
+/* içerik ya da mini oyun açıkken KVKK butonu gizli */
+body:has(#game:not([hidden])) .ilt-kvkk,
+body.arcade-open .ilt-kvkk { display: none; }
+
+/* KVKK butonu diyaloğun altına sığsın */
+@media (max-width: 1180px) {
+  .dialog { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 42px); }
+  .byte-wrap { margin-bottom: clamp(178px, calc(21vh + 28px), 238px); }
+}
+
 /* ================= MOBİL ================= */
 @media (max-width: 760px) {
+  .m-only { visibility: visible; }
+  .rack { pointer-events: auto; touch-action: none; }
   .adv-left { display: flex; left: 12px; }
+  .adv-clock { position: fixed; left: 50%; top: calc(max(16px, env(safe-area-inset-top)) + 48px); transform: translateX(-50%); }
   .dclock { display: none; }
   .arcade__title { display: none; }
   .arcade__tabs button { padding: 5px 10px; font-size: 13px; }
   .arcade__hint { font-size: 15px; }
   :root { --cw: clamp(84px, 25vw, 112px); }
-  .stage { padding-top: 76px; }
-  .byte-wrap { margin-bottom: clamp(190px, 27vh, 230px); height: clamp(170px, 30vh, 250px); }
+  .stage { padding-top: clamp(116px, 18vh, 168px); }
+  .byte-wrap { margin-bottom: clamp(238px, 30vh, 252px); height: clamp(140px, 27vh, 240px); }
   .dialog { padding: 22px 16px 14px; min-height: 0; }
   .px-btn { height: 36px; font-size: 13px; padding: 0 12px; }
   .px-btn--icon { width: 36px; padding: 0; }
-  .adv-top { right: 12px; max-width: 150px; flex-wrap: wrap; justify-content: flex-end; }
-  .adv-top [data-iletisim] { order: 3; }
-  .adv-top__uzun { display: none; }
+  .adv-top { right: 12px; gap: 8px; }
+  .adv-top [data-iletisim] { display: none; }
 
   .game__inner {
     gap: 22px;
     padding: 32px 16px 60px;
   }
-  .g-btn { height: 46px; font-size: 15px; padding-right: 16px; }
+  .g-btn { height: 46px; font-size: 15px; }
   .g-btn--v { padding: 0 18px; }
   .g-contact li { flex-wrap: wrap; gap: 6px 14px; }
   .g-contact li span { width: 100%; }
+}
+
+/* kısa telefon: BYTE'ın yanındaki sehpalar diyaloğun arkasında kalmasın */
+@media (max-width: 760px) and (max-height: 740px) {
+  .adv { background: #2a1a13; }
+  .room { top: -62px; bottom: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

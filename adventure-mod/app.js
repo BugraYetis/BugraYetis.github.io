@@ -21,6 +21,7 @@
   let idx = 1;
   let phase = 'intro';           // intro | select | busy | game
   let rackShown = false;
+  let dragged = false;   // son dokunuş kaydırma mıydı
   let shotIdx = 0;
   let shotVer = 2;   // birden çok sürümü olan projede açık sürüm
 
@@ -149,6 +150,7 @@
       </span>
       <span class="cart__ridges"></span>`;
     el.addEventListener('click', () => {
+      if (dragged) return;   // kaydırma bitti, tıklama sayılmasın
       if (phase === 'intro') return skipIntro();
       if (phase !== 'select') return;
       i === idx ? insert() : select(i);
@@ -161,32 +163,35 @@
     return parseFloat(getComputedStyle(cartEls[0]).width);
   }
 
-  function layout() {
+  // off: parmakla kaydırırken kaç kartuş kayıldığı (kesirli)
+  function layout(off = 0) {
     const n = CARTS.length;
     const cw = cartWidth();
     const maxVis = innerWidth < 760 ? 1 : 2;
     const gap = innerWidth < 760 ? 1.08 : 1.02;
 
     cartEls.forEach((el, i) => {
-      let o = i - idx;
+      let o = i - idx - off;
       if (o > n / 2) o -= n;
       if (o < -n / 2) o += n;
       const a = Math.abs(o);
+      const lift = Math.max(0, 1 - a);
       const x = o * cw * gap;
-      const y = a * a * cw * .055 + (o === 0 ? -cw * .1 : 0);
+      const y = a * a * cw * .055 - cw * .1 * lift;
       const r = o * 5;
-      const s = o === 0 ? 1.12 : .9;
-      const hidden = a > maxVis + (innerWidth < 760 ? .9 : 0);
+      const s = .9 + .22 * lift;
+      const hidden = a > maxVis + (innerWidth < 760 || off ? .9 : 0);
 
       el.style.transitionDelay = rackShown ? '0s' : '';
       el.style.transform = rackShown
         ? `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`
         : `translate(${x}px, ${y - cw}px) rotate(${r}deg) scale(${s * .6})`;
       el.style.opacity = !rackShown || hidden ? 0 : a > maxVis ? .55 : 1;
-      el.style.zIndex = 20 - a;
-      el.tabIndex = o === 0 ? 0 : -1;
-      el.classList.toggle('is-active', o === 0);
-      el.setAttribute('aria-selected', o === 0);
+      el.style.zIndex = Math.round(20 - a);
+      const active = a < .5;
+      el.tabIndex = active ? 0 : -1;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-selected', active);
       el.style.pointerEvents = hidden ? 'none' : '';
     });
     cartCount.textContent = `${String(idx + 1).padStart(2, '0')} / ${n}`;
@@ -222,7 +227,7 @@
     'Selam! Ben BYTE, Buğra\'nın cep konsolu.',
     'Onun yaptığı projeleri kartuş olarak saklıyorum.',
     isTouch
-      ? 'Bir kartuşa dokun, sonra tekrar dokunup bana tak!'
+      ? 'Kartuşları sağa sola kaydır, beğendiğini aşağı çekip bana tak!'
       : '◀ ▶ ile bir kartuş seç, Enter ile bana tak!'
   ];
   let introCancelled = false;
@@ -288,6 +293,7 @@
     const el = cartEls[idx];
     const { clone, r, cw, h } = flyingClone(el);
     el.classList.add('is-gone');
+    layout();   // elle çekildiyse raftaki yerine dönsün (görünmezken)
     const g = slotGeom(cw, h);
     const above = `translate(${g.x}px, ${g.top - g.th}px) scale(${g.s})`;
     const inside = `translate(${g.x}px, ${g.top}px) scale(${g.s})`;
@@ -735,15 +741,73 @@
 
   document.querySelectorAll('.pad__btn').forEach(b => b.addEventListener('click', () => press(b.dataset.key)));
 
-  // rafta kaydırma (dokunmatik)
-  let touchX = null;
-  rack.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  rack.addEventListener('touchend', e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 40 && phase === 'select') select(idx + (dx < 0 ? 1 : -1));
+  /* rafı elle kaydırma (sağ/sol) ve kartuşu aşağı çekip BYTE'a takma */
+  let pull = null;
+
+  rack.addEventListener('dragstart', e => e.preventDefault());
+  rack.addEventListener('pointerdown', e => {
+    dragged = false;
+    if (e.button > 0 || pull) return;
+    if (phase === 'intro') { dragged = true; return skipIntro(); }
+    if (phase !== 'select') return;
+    const el = e.target.closest('.cart');
+    pull = { id: e.pointerId, el, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: e.timeStamp, vx: 0, vy: 0, mode: '' };
   });
+
+  addEventListener('pointermove', e => {
+    if (!pull || e.pointerId !== pull.id) return;
+    const dx = e.clientX - pull.x, dy = e.clientY - pull.y;
+    const dt = Math.max(1, e.timeStamp - pull.lt);
+    pull.vx = pull.vx * .5 + ((e.clientX - pull.lx) / dt) * .5;
+    pull.vy = pull.vy * .5 + ((e.clientY - pull.ly) / dt) * .5;
+    pull.lx = e.clientX; pull.ly = e.clientY; pull.lt = e.timeStamp;
+
+    if (!pull.mode) {
+      if (Math.hypot(dx, dy) < 8) return;
+      if (phase !== 'select') { pull = null; return; }
+      dragged = true;
+      pull.mode = pull.el && dy > Math.abs(dx) ? 'pull' : 'slide';
+      rack.classList.add('is-sliding');
+      if (pull.mode === 'pull') {
+        const i = cartEls.indexOf(pull.el);
+        if (i !== idx) { idx = i; layout(); }
+        pull.base = pull.el.style.transform;
+        pull.el.classList.add('is-pulled');
+        face('wow');
+        say('Evet evet, getir onu bana!');
+      }
+    }
+    if (pull.mode === 'slide') layout(-dx / slideStep());
+    else pull.el.style.transform = `translate(${dx}px, ${Math.max(-10, dy)}px) ${pull.base}`;
+  });
+
+  const slideStep = () => cartWidth() * (innerWidth < 760 ? 1.08 : 1.02);
+
+  function endPull(e) {
+    if (!pull || e.pointerId !== pull.id) return;
+    const { mode, el, x, y, vx, vy } = pull;
+    const cancelled = e.type === 'pointercancel';
+    const fresh = e.timeStamp - pull.lt < 90;   // bekletip bıraktıysa fiske sayılmaz
+    pull = null;
+    if (!mode) return;
+    rack.classList.remove('is-sliding');
+    if (mode === 'slide') {
+      const off = -(e.clientX - x) / slideStep();
+      let step = Math.round(off);
+      if (!step && fresh && Math.abs(vx) > .35 && Math.abs(off) > .1) step = Math.sign(off);   // hızlı fiske
+      return step && !cancelled ? select(idx + step) : layout();
+    }
+    // BYTE'a yeterince yaklaştıysa ya da hızla aşağı itildiyse tak
+    const c = el.getBoundingClientRect(), b = byte.getBoundingClientRect();
+    const near = c.bottom > b.top - 24 && c.right > b.left && c.left < b.right;
+    const flick = fresh && vy > .6 && e.clientY - y > 40;
+    el.classList.remove('is-pulled');
+    if (!cancelled && phase === 'select' && (near || flick)) return insert();
+    layout();
+    say('Biraz daha aşağı! Kartuşu kafamdaki yuvaya bırak.').then(() => { if (phase === 'select') face('idle'); });
+  }
+  addEventListener('pointerup', endPull);
+  addEventListener('pointercancel', endPull);
 
   // BYTE'a dokununca
   const pokes = ['Hey! Gıdıklanıyorum.', 'Pilim %100, seninki?', 'Bir kartuş daha yiyebilirim.', 'Konami kodunu biliyor musun? ↑↑↓↓←→←→BA', 'Bip bop. Bu benim dilimde "merhaba" demek.'];

@@ -86,8 +86,27 @@
     .ilt-send:disabled { opacity: .6; cursor: wait; }
     .ilt-note { margin: 10px 0 0; font-size: .75rem; line-height: 1.45; color: var(--mut); text-align: center; }
     .ilt-note a { color: inherit; }
-    .ilt-kvkk { position: fixed; left: 12px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 9000; font: 11px/1.4 'Space Grotesk', sans-serif; color: rgba(232,232,240,.6); text-decoration: underline; }
-    .ilt-kvkk:hover { color: #fff; }
+    .ilt-kvkk { position: fixed; left: 16px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 9000; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      height: 34px; padding: 0 14px 0 11px; box-sizing: border-box; border-radius: 100px; font: 500 12px/1 'Space Grotesk', sans-serif; color: #c9c9e2; text-decoration: none;
+      background: rgba(17,17,31,.78); border: 1px solid rgba(108,99,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: color .2s, border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+    .ilt-kvkk svg { width: 15px; height: 15px; flex-shrink: 0; color: #8f88ff; }
+    .ilt-kvkk:hover { color: #fff; border-color: #6c63ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,99,255,.3); }
+    .ilt-kvkk:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    /* giriş ekranı: iki modun renkleri bir arada */
+    .ilt-kvkk[data-tema="giris"] { left: 50%; transform: translateX(-50%); border-color: transparent;
+      background: linear-gradient(#0d0d16, #0d0d16) padding-box, linear-gradient(90deg, #6c63ff, #ffb547) border-box; }
+    .ilt-kvkk[data-tema="giris"] svg { color: #ffb547; }
+    .ilt-kvkk[data-tema="giris"]:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 8px 28px rgba(255,181,71,.22); }
+    @media (max-width: 600px) { .ilt-kvkk[data-tema="giris"], .ilt-kvkk[data-tema="giris"]:hover { left: 16px; transform: none; } }
+    /* adventure: oyun tuşu */
+    .ilt-kvkk[data-tema="adventure"] { z-index: 25; height: 32px; border: 2px solid #ffb547; border-radius: 9px; font: 400 13px/1 'Pixelify Sans', monospace; color: #ffcf6b;
+      background: rgba(27,21,38,.94); box-shadow: 0 3px 0 #7a4f16; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .ilt-kvkk[data-tema="adventure"] svg { color: #ffb547; }
+    .ilt-kvkk[data-tema="adventure"]:hover { background: #2a1f3a; transform: none; }
+    .ilt-kvkk[data-tema="adventure"]:active { translate: 0 2px; box-shadow: 0 1px 0 #7a4f16; }
+    @media (max-width: 1180px) {
+      .ilt-kvkk[data-tema="adventure"], .ilt-kvkk[data-tema="adventure"]:hover { left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); }
+    }
     .ilt-err { margin: 12px 0 0; font-size: .85rem; color: #ff8fa3; }
     .ilt-err a { color: inherit; }
     .ilt-ok { text-align: center; padding: 24px 0 8px; }
@@ -104,12 +123,14 @@
   }
 
   function addKvkkLink() {
+    if (window.top !== window.self) return;   // giriş ekranındaki mod ön izlemelerinde gösterme
     const a = document.createElement('a');
     a.className = 'ilt-kvkk';
     a.href = KVKK_URL;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.textContent = 'KVKK Aydınlatma Metni';
+    a.dataset.tema = page;
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>KVKK Aydınlatma Metni';
     document.body.appendChild(a);
   }
 
