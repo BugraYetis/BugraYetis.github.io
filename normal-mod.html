@@ -133,9 +133,20 @@
       color: #fff; background: var(--grad); cursor: pointer;
       transition: transform .2s, box-shadow .2s;
     }
-    .nav-giris { display: none; }   /* yalnızca telefonda */
+    .nav-sag { display: flex; align-items: center; gap: .6rem; }
+    .nav-giris {
+      display: inline-flex; align-items: center;
+      padding: .6rem .9rem; border-radius: 8px; white-space: nowrap;
+      font-size: .82rem; font-weight: 600; line-height: normal; text-decoration: none; color: var(--text);
+      background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.35);
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .nav-giris:hover { background: rgba(108,99,255,.25); border-color: var(--accent); transform: translateY(-2px); }
+    .nav-giris:active { background: rgba(108,99,255,.3); }
     .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(108,99,255,.4); }
     @media (max-width: 1280px) { .nav-links { gap: 1.4rem; } .nav-links a { font-size: .76rem; letter-spacing: 1px; } }
+
+    @media (min-width: 901px) and (max-width: 1100px) { nav { padding-left: 1.5rem; padding-right: 1.5rem; } .nav-links { gap: .9rem; } .nav-links a { font-size: .7rem; letter-spacing: .5px; } }
 
     /* ===== HERO ===== */
     #hero {
@@ -1244,14 +1255,7 @@
 
     /* ===== TELEFON ===== */
     @media (max-width: 700px) {
-      nav { gap: .5rem; }
-      .nav-giris {
-        display: inline-flex; align-items: center; margin-left: auto;
-        padding: .6rem .9rem; border-radius: 8px; white-space: nowrap;
-        font-size: .82rem; font-weight: 600; line-height: normal; text-decoration: none; color: var(--text);
-        background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.35);
-      }
-      .nav-giris:active { background: rgba(108,99,255,.3); }
+      nav, .nav-sag { gap: .5rem; }
       .nav-cta { padding: .65rem .95rem; }
 
       /* fotoğraf ortada, KAYDIR butonların altında ve ortada */
@@ -1344,8 +1348,10 @@
       <li><a href="#education">Eğitim</a></li>
       <li><a href="#contact">İletişim</a></li>
     </ul>
-    <a class="nav-giris" href="./" aria-label="Mod seçme ekranına dön">← Giriş</a>
-    <button type="button" class="nav-cta" data-iletisim>Benimle İletişime Geç</button>
+    <div class="nav-sag">
+      <a class="nav-giris" href="./" aria-label="Mod seçme ekranına dön">← Giriş</a>
+      <button type="button" class="nav-cta" data-iletisim>Benimle İletişime Geç</button>
+    </div>
   </nav>
 
   <!-- HERO -->
