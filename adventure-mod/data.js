@@ -933,7 +933,7 @@ Object.assign(window.PROFILE, {
   "about": [
     "Merhaba! Ben Buğra Yetiş — İstanbul merkezli bir Mid Web Developer & Grafik Tasarımcıyım . MAE Reklam Ajansı'nda stajyer olarak başladığım kariyerimde hızla ilerleyerek Mid Web Developer & Grafik Tasarımcı pozisyonuna yükseldim.",
     "Büyük ölçekli markalar için özel yazılım tabanlı web siteleri geliştiriyor, etkinlik tanıtım sayfaları tasarlıyor ve sosyal medya görsel içerikleri üretiyorum. React, GSAP, TypeScript gibi modern teknolojilerle etkileyici kullanıcı deneyimleri yaratmayı seviyorum.",
-    "Aynı zamanda MongoDB, Nodemailer gibi back-end araçlarıyla full-stack projeler üretiyor; Photoshop, Illustrator ve Figma ile güçlü görsel kimlikler tasarlıyorum."
+    "Aynı zamanda MongoDB, Nodemailer gibi back-end araçlarıyla full-stack projeler üretiyor; Photoshop, Illustrator ve Figma ile güçlü görsel kimlikler tasarlıyorum. PHP ve Python ile yönetim panelleri ve otomasyon sistemleri, iPad için photobooth uygulamaları geliştiriyorum."
   ],
   "experience": [
     {
@@ -1007,6 +1007,18 @@ Object.assign(window.PROFILE, {
         [
           "HTML5 Canvas / Oyun Geliştirme",
           70
+        ],
+        [
+          "3B Konfigüratör / GLTF Modeller",
+          62
+        ],
+        [
+          "Çok Dilli Web Siteleri",
+          82
+        ],
+        [
+          "Görsel Optimizasyonu (AVIF / WebP)",
+          80
         ]
       ]
     },
@@ -1053,6 +1065,34 @@ Object.assign(window.PROFILE, {
         [
           "Microsoft Clarity / Analitik",
           70
+        ],
+        [
+          "PHP",
+          65
+        ],
+        [
+          "Python Flask",
+          62
+        ],
+        [
+          "E-posta Altyapısı (SMTP / IMAP / SPF / DKIM)",
+          72
+        ],
+        [
+          "PDF İşleme (PDF.js)",
+          66
+        ],
+        [
+          "Cron / Zamanlanmış Görevler",
+          68
+        ],
+        [
+          "Yönetim Paneli / Dashboard",
+          76
+        ],
+        [
+          "Ziyaretçi Analizi / UTM Takibi",
+          72
         ]
       ]
     },
@@ -1099,6 +1139,18 @@ Object.assign(window.PROFILE, {
         [
           "Offline-First Uygulama Mimarisi",
           62
+        ],
+        [
+          "iPad Kiosk / Photobooth Uygulamaları",
+          72
+        ],
+        [
+          "Harici Kamera ve Baskı (Sony USB / AirPrint / DNP)",
+          64
+        ],
+        [
+          "Çevrimdışı Harita / Rota Planlama",
+          65
         ]
       ]
     },
@@ -1153,6 +1205,10 @@ Object.assign(window.PROFILE, {
         [
           "AR Entegrasyonu",
           55
+        ],
+        [
+          "Canlı Arka Plan Değiştirme",
+          65
         ]
       ]
     },
@@ -1187,6 +1243,14 @@ Object.assign(window.PROFILE, {
         [
           "Etkinlik / Kiosk Ekran Tasarımı",
           78
+        ],
+        [
+          "Kurumsal Kimlik Tasarımı",
+          82
+        ],
+        [
+          "Dijital Davetiye / Menü Tasarımı",
+          84
         ]
       ]
     }

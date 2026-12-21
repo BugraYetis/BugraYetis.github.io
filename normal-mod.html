@@ -527,7 +527,7 @@
       border-radius: 50px;
       font-size: .78rem;
       color: var(--muted);
-      transition: all .2s;
+      transition: color .2s, border-color .2s;
       cursor: default;
     }
     .tech-pill:hover {
@@ -1264,8 +1264,9 @@
       .scroll-ind { bottom: 5rem; }
       .scroll-line { height: 32px; }
 
-      /* beceri kutularından sonra boşluk kalmadan çalışma geçmişine geç */
-      .tech-pills { display: none; }
+      /* teknoloji etiketleri telefonda daha sıkı dursun */
+      .tech-pills { gap: .45rem; }
+      .tech-pill { padding: .35rem .8rem; font-size: .74rem; }
 
       /* dar ekranda kartlar sağa taşmasın */
       .skills-grid, .mobile-apps-grid, .projects-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1388,7 +1389,7 @@
         <img src="adventure-mod/assets/profil/bugra.jpg" alt="Buğra Yetiş" width="682" height="853" fetchpriority="high" />
       </div>
       <span class="hero-chip hero-chip--top">📍 İstanbul</span>
-      <span class="hero-chip hero-chip--bottom"><b>40+</b> proje · MAE Reklam</span>
+      <span class="hero-chip hero-chip--bottom"><b>45+</b> proje · MAE Reklam</span>
     </div>
 
     <div class="scroll-ind">
@@ -1454,7 +1455,8 @@
         <p>
           Aynı zamanda <strong>MongoDB, Nodemailer</strong> gibi back-end araçlarıyla
           full-stack projeler üretiyor; <strong>Photoshop, Illustrator ve Figma</strong>
-          ile güçlü görsel kimlikler tasarlıyorum.
+          ile güçlü görsel kimlikler tasarlıyorum. <strong>PHP ve Python</strong> ile yönetim panelleri
+          ve otomasyon sistemleri, iPad için photobooth uygulamaları geliştiriyorum.
         </p>
 
         <div class="about-stats">
@@ -1463,11 +1465,11 @@
             <div class="stat-label">Yıl Deneyim</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num" data-target="40">0</div>
-            <div class="stat-label">Tamamlanan Proje</div>
+            <div class="stat-num" data-target="45">0</div>
+            <div class="stat-label">Proje</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num" data-target="20">0</div>
+            <div class="stat-num" data-target="60">0</div>
             <div class="stat-label">Teknoloji</div>
           </div>
           <div class="stat-card">
@@ -1558,6 +1560,18 @@
           <div class="skill-info"><span class="skill-name">HTML5 Canvas / Oyun Geliştirme</span><span class="skill-pct">70%</span></div>
           <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70"></div></div>
         </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">3B Konfigüratör / GLTF Modeller</span><span class="skill-pct">62%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="62"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Çok Dilli Web Siteleri</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Görsel Optimizasyonu (AVIF / WebP)</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80"></div></div>
+        </div>
       </div>
 
       <!-- Back-end & Veritabanı -->
@@ -1606,6 +1620,34 @@
           <div class="skill-info"><span class="skill-name">Microsoft Clarity / Analitik</span><span class="skill-pct">70%</span></div>
           <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70"></div></div>
         </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">PHP</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="65"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Python Flask</span><span class="skill-pct">62%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="62"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">E-posta Altyapısı (SMTP / IMAP / SPF / DKIM)</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="72"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">PDF İşleme (PDF.js)</span><span class="skill-pct">66%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="66"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Cron / Zamanlanmış Görevler</span><span class="skill-pct">68%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="68"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Yönetim Paneli / Dashboard</span><span class="skill-pct">76%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="76"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Ziyaretçi Analizi / UTM Takibi</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="72"></div></div>
+        </div>
       </div>
 
       <!-- Mobil Geliştirme -->
@@ -1653,6 +1695,18 @@
         <div class="skill-item">
           <div class="skill-info"><span class="skill-name">Offline-First Uygulama Mimarisi</span><span class="skill-pct">62%</span></div>
           <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="62"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">iPad Kiosk / Photobooth Uygulamaları</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="72"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Harici Kamera ve Baskı (Sony USB / AirPrint / DNP)</span><span class="skill-pct">64%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="64"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Çevrimdışı Harita / Rota Planlama</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="65"></div></div>
         </div>
       </div>
 
@@ -1710,6 +1764,10 @@
           <div class="skill-info"><span class="skill-name">AR Entegrasyonu</span><span class="skill-pct">55%</span></div>
           <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="55"></div></div>
         </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Canlı Arka Plan Değiştirme</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="65"></div></div>
+        </div>
       </div>
 
       <!-- Tasarım -->
@@ -1745,6 +1803,14 @@
         <div class="skill-item">
           <div class="skill-info"><span class="skill-name">Etkinlik / Kiosk Ekran Tasarımı</span><span class="skill-pct">78%</span></div>
           <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Kurumsal Kimlik Tasarımı</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Dijital Davetiye / Menü Tasarımı</span><span class="skill-pct">84%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="84"></div></div>
         </div>
       </div>
 
@@ -1810,6 +1876,23 @@
       <span class="tech-pill">🥽 AR</span>
       <span class="tech-pill">🙂 Yüz Eşleştirme</span>
       <span class="tech-pill">🖥️ Kiosk / 4K Ekran</span>
+      <span class="tech-pill">🐘 PHP</span>
+      <span class="tech-pill">🌶️ Flask</span>
+      <span class="tech-pill">📮 SMTP / IMAP</span>
+      <span class="tech-pill">🛡️ SPF / DKIM / DMARC</span>
+      <span class="tech-pill">📄 PDF.js</span>
+      <span class="tech-pill">⏰ Cron</span>
+      <span class="tech-pill">📊 Yönetim Paneli</span>
+      <span class="tech-pill">👣 Ziyaretçi Analizi</span>
+      <span class="tech-pill">📎 UTM Takibi</span>
+      <span class="tech-pill">📱 iPad Kiosk</span>
+      <span class="tech-pill">📷 Sony USB Kamera</span>
+      <span class="tech-pill">🖨️ AirPrint / DNP Baskı</span>
+      <span class="tech-pill">🔳 QR ile Paylaşım</span>
+      <span class="tech-pill">🧩 GLTF Modeller</span>
+      <span class="tech-pill">🖼️ AVIF / WebP</span>
+      <span class="tech-pill">🌍 Çok Dilli Site</span>
+      <span class="tech-pill">🪟 Canlı Arka Plan</span>
     </div>
   </section>
 
@@ -3447,14 +3530,14 @@
       });
 
       /* Skill category entrance */
-      gsap.from('.skill-category', {
-        opacity:0, y:50, stagger:.15, duration:.8, ease:'power3.out',
+      gsap.fromTo('.skill-category', { opacity:0, y:50 }, {
+        opacity:1, y:0, stagger:.15, duration:.8, ease:'power3.out', clearProps:'transform',
         scrollTrigger: { trigger: '#skills', start: 'top 65%' }
       });
 
       /* Tech pills */
-      gsap.from('.tech-pill', {
-        opacity:0, scale:.8, stagger:.04, duration:.5,
+      gsap.fromTo('.tech-pill', { opacity:0, scale:.8 }, {
+        opacity:1, scale:1, stagger:.015, duration:.4, clearProps:'transform',
         scrollTrigger: { trigger: '.tech-pills', start: 'top 85%' }
       });
 
@@ -3578,7 +3661,7 @@
     }
   </script>
   <script src="backend-config.js"></script>
-  <script src="iletisim.js?v=4" data-page="normal"></script>
+  <script src="iletisim.js?v=5" data-page="normal"></script>
 
 </body>
 </html>

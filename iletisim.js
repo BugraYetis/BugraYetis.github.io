@@ -65,6 +65,7 @@
   const CSS = `
     .ilt-back { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px;
       background: rgba(5,5,8,.72); backdrop-filter: blur(8px); opacity: 0; transition: opacity .2s; overflow-y: auto; }
+    .ilt-back[hidden] { display: none; }   /* kapalıyken sayfanın üstünü örtmesin */
     .ilt-back.is-open { opacity: 1; }
     .ilt-modal { --a: #6c63ff; --a2: #ff6584; --ink: #e8e8f0; --mut: #9a9ab8; --bd: rgba(108,99,255,.28); --sf: #11111f; --fld: #0b0b14; --r: 18px;
       font-family: 'Space Grotesk', sans-serif; position: relative; width: 100%; max-width: 480px; margin: auto; padding: 32px; color: var(--ink);
@@ -114,7 +115,7 @@
     .ilt-ok p { color: var(--mut); margin: 0; }
   `;
 
-  let back = null, lastFocus = null;
+  let back = null, lastFocus = null, closeTimer = 0;
 
   function injectCss() {
     const style = document.createElement('style');
@@ -170,6 +171,8 @@
 
   function open(e) {
     e.preventDefault();
+    clearTimeout(closeTimer);   // kapanırken yeniden açılırsa gizlenmesin
+    if (back && back.querySelector('.ilt-ok')) { back.remove(); back = null; }
     if (!back) build();
     lastFocus = document.activeElement;
     back.hidden = false;
@@ -184,11 +187,12 @@
     back.classList.remove('is-open');
     document.documentElement.style.overflow = '';
     const closing = back;
-    setTimeout(() => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
       closing.hidden = true;
       if (closing.querySelector('.ilt-ok')) { closing.remove(); if (back === closing) back = null; } // sonraki açılışta boş form gelsin
     }, 220);
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
   function showError(form, html) {

@@ -486,6 +486,7 @@
         <span class="g-cat">Hakkımda</span>
         <h2 class="g-title">${esc(P.name)}</h2>
         <p class="g-sub">${esc(P.role)} · ${esc(P.location)}</p>
+        ${tags([`${Object.keys(PROJECTS).length}+ proje`, '3+ yıl deneyim', '60+ teknoloji'])}
         ${P.about.map(t => `<p class="g-desc">${esc(t)}</p>`).join('')}
         <h3 class="g-h">Deneyim</h3>
         <ul class="g-exp">${P.experience.map(e => `<li><b>${esc(e.title)}</b><span>${esc(e.years)} · ${esc(e.place)}</span><p>${esc(e.text)}</p></li>`).join('')}</ul>
