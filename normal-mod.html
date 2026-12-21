@@ -780,6 +780,24 @@
       .detail-shot img { height: auto; max-height: 56vh; }
     }
 
+    /* dik görselde: görsel solda, yazı sağda (yatay görsel üstte kalır) */
+    @media (min-width: 761px) {
+      .mobile-detail-wrapper.is-side {
+        display: grid;
+        grid-template-columns: 1fr auto minmax(0, 600px) 1fr;
+        grid-template-rows: 0 minmax(auto, .7fr) minmax(auto, 1fr);
+        column-gap: clamp(1rem, 3vw, 3.5rem);
+      }
+      .is-side .mobile-detail-close { grid-column: 1 / -1; grid-row: 1; }
+      .is-side .detail-stage { grid-column: 2; grid-row: 2 / span 2; align-self: center; padding: 2rem 0 0 2rem; }
+      .is-side .detail-shot img { height: 64vh; }
+      .is-side .detail-actions { margin-bottom: 1.5rem; }
+      .is-side .mobile-detail-header { grid-column: 3; grid-row: 2; align-self: end; justify-content: flex-start; padding: 4.5rem 2rem 1.6rem 0; }
+      .is-side .mobile-detail-body { grid-column: 3; grid-row: 3; margin: 0; padding: 0 2rem 1.5rem 0; }
+      .is-side .mobile-detail-section-title { text-align: left; }
+      .is-side .mobile-detail-tags { justify-content: flex-start; }
+    }
+
     /* Image lightbox (clicking a screenshot) */
     .img-lightbox {
       position: fixed; inset: 0;
@@ -3183,6 +3201,7 @@
       detailIndex = 0;
       const app = detailView();
       const many = app.screens.length > 1;
+      mobileDetail.querySelector('.mobile-detail-wrapper').classList.toggle('is-side', !app.wide);
       detailStage.innerHTML = `
         <button type="button" class="detail-shot" aria-label="Görseli büyüt" onclick="openImgLightbox('${detailKey}', detailIndex)"><img id="detailShotImg" src="${app.screens[0]}" alt="${app.name} ekran görüntüsü"></button>
         ${many ? `<div class="detail-dots">${app.screens.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Görsel ${i + 1}" onclick="detailShot(${i})"></button>`).join('')}</div>` : ''}

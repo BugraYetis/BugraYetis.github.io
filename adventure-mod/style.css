@@ -1093,6 +1093,26 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
   white-space: nowrap;
 }
 
+/* dik görselde: görsel ve butonlar solda, yazı sağda (yatay görsel üstte kalır) */
+@media (min-width: 761px) {
+  .game__inner:has(.g-phone, .g-photo, .g-level, .g-mailbox) {
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(28px, 5vw, 72px);
+    max-width: 1120px;
+    min-height: 100%;
+    align-content: center;
+  }
+  .game__inner:has(.g-phone, .g-photo, .g-level, .g-mailbox) .g-actions { align-self: start; }
+  .game__inner:has(.g-phone, .g-photo, .g-level, .g-mailbox) .g-info {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    text-align: left;
+  }
+  .game__inner:has(.g-phone, .g-photo, .g-level, .g-mailbox) .g-tags { justify-content: flex-start; }
+}
+
 /* ================= MOBİL ================= */
 @media (max-width: 760px) {
   .adv-left { display: flex; left: 12px; }
