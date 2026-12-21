@@ -515,22 +515,23 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 .game__inner {
   position: relative;
   z-index: 1;
-  min-height: 100%;
+  /* üstte ortada görsel, altında butonlar, en altta yazılar */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 5vw, 72px);
-  align-items: center;
-  max-width: 1180px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 26px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 90px clamp(16px, 5vw, 56px) 120px;
+  padding: clamp(32px, 6vh, 64px) clamp(16px, 5vw, 56px) 80px;
 }
 
-.g-visual { display: grid; place-items: center; }
+.g-visual { width: 100%; display: grid; place-items: center; }
 
 /* telefon çerçevesi */
 .g-phone {
   position: relative;
-  width: min(300px, 70vw);
+  width: clamp(190px, calc((100vh - 230px) * .46), 300px);   /* butonlar ilk ekranda kalsın */
+  margin: 0 auto;
   aspect-ratio: 9 / 19.5;
   border-radius: 38px;
   padding: 10px;
@@ -562,7 +563,7 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 .g-tablet-wrap { width: 100%; display: grid; justify-items: center; }
 .g-tablet {
   position: relative;
-  width: min(600px, 100%);
+  width: min(100%, 760px, max(300px, calc((100vh - 230px) * 1.333)));
   aspect-ratio: 4 / 3;
   padding: 14px;
   border-radius: 28px;
@@ -638,8 +639,8 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 
 /* tarayıcı penceresi */
 .g-window {
-  width: 100%;
-  max-width: 520px;
+  width: min(100%, 760px, max(300px, calc((100vh - 260px) * 1.6)));
+  margin: 0 auto;
   border-radius: 12px;
   overflow: hidden;
   background: #0d0b12;
@@ -824,7 +825,9 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 }
 
 /* metin tarafı */
-.g-info { min-width: 0; }
+.g-info { width: 100%; max-width: 760px; min-width: 0; text-align: center; }
+.g-info .g-desc, .g-exp, .g-stats, .g-contact { text-align: left; }
+.g-info .g-tags { justify-content: center; }
 .g-cat {
   display: inline-block;
   margin-bottom: 14px;
@@ -868,19 +871,10 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 }
 
 .g-actions {
-  position: sticky;
-  bottom: 16px;
-  z-index: 3;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-  width: fit-content;
-  margin-left: -10px;
-  padding: 10px;
-  border-radius: 999px;
-  background: rgba(23, 18, 31, .82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .g-btn {
   display: inline-flex;
@@ -910,6 +904,8 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
 }
 .g-btn--a kbd { background: var(--coral); color: #4a1510; }
 .g-btn--b kbd { background: var(--sky);   color: #10384d; }
+.g-btn--v { padding: 0 22px; font-family: var(--mono); font-weight: 700; }
+.g-btn--v.on { background: var(--c); border-color: var(--c); color: #17121f; font-weight: 700; }
 
 /* hakkımda: deneyim */
 .g-exp { list-style: none; margin: 4px 0 24px; border-left: 3px dashed #3a2f4a; padding-left: 18px; }
@@ -1115,13 +1111,11 @@ body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; }
   .adv-top__uzun { display: none; }
 
   .game__inner {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 76px 16px 60px;
-    align-items: start;
+    gap: 22px;
+    padding: 32px 16px 60px;
   }
-  .g-phone { width: min(200px, 52vw); }
-  .g-actions { border-radius: 18px; }
+  .g-btn { height: 46px; font-size: 15px; padding-right: 16px; }
+  .g-btn--v { padding: 0 18px; }
   .g-contact li { flex-wrap: wrap; gap: 6px 14px; }
   .g-contact li span { width: 100%; }
 }

@@ -22,6 +22,7 @@
   let phase = 'intro';           // intro | select | busy | game
   let rackShown = false;
   let shotIdx = 0;
+  let shotVer = 2;   // birden çok sürümü olan projede açık sürüm
 
   /* ================= SES ================= */
   let audio = null;
@@ -389,6 +390,9 @@
   }
 
   // projenin ekran görüntüsü / medya listesi (◀ ▶ ile gezilir)
+  // v2'si olan projede seçili sürümün metin ve görsellerini verir
+  const versionOf = p => p && p.v2 && shotVer === 2 ? { ...p, ...p.v2, subtitle: p.v2.title } : p;
+
   function slidesOf(p) {
     return p ? (p.screens || p.tablet || p.media || null) : null;
   }
@@ -451,8 +455,12 @@
       p.game              ? btnA('Tam ekran oyna', `href="${esc(p.game)}" target="_blank" rel="noopener"`) :
       slides && slides.length > 1 ? btnA('Sonraki görsel', 'href="#" data-next-shot') : '';
 
+    const versions = !p.v2 ? '' : [2, 1].map(n =>
+      `<button type="button" class="g-btn g-btn--v${n === shotVer ? ' on' : ''}" data-ver="${n}" aria-pressed="${n === shotVer}">v${n}</button>`).join('');
+
     return `
-      <div class="g-visual"${p.v2 ? ' style="align-self:start"' : ''}>${visual}</div>
+      <div class="g-visual">${visual}</div>
+      <div class="g-actions">${primary}${versions}${btnB}</div>
       <div class="g-info">
         <span class="g-cat">${esc(p.platform || p.category)}</span>
         ${p.status === 'wip' ? '<span class="g-cat g-cat--wip">● Geliştiriliyor</span>' : ''}
@@ -461,17 +469,13 @@
         <p class="g-desc">${esc(p.desc)}</p>
         ${p.offline ? '<p class="g-offline">⚠ Bu projenin canlı sitesine şu an ulaşılamıyor.</p>' : ''}
         ${tags(p.tags)}
-        ${p.v2 ? `<h3 class="g-h">${esc(p.v2.title)}</h3>
-        <p class="g-desc">${esc(p.v2.desc)}</p>
-        ${tags(p.v2.tags)}
-        <p class="g-desc"><button type="button" class="g-copy" data-shot="${p.v2.from}">v2 görsellerini göster</button></p>` : ''}
-        <div class="g-actions">${primary}${btnB}</div>
       </div>`;
   }
 
   function aboutScreen() {
     return `
       <div class="g-visual"><div class="g-photo"><img src="${esc(P.photo)}" alt="${esc(P.name)}"><span>OYUNCU 1</span></div></div>
+      <div class="g-actions">${btnA('E-posta gönder', `href="mailto:${esc(P.email)}"`)}${btnB}</div>
       <div class="g-info">
         <span class="g-cat">Hakkımda</span>
         <h2 class="g-title">${esc(P.name)}</h2>
@@ -481,13 +485,13 @@
         <ul class="g-exp">${P.experience.map(e => `<li><b>${esc(e.title)}</b><span>${esc(e.years)} · ${esc(e.place)}</span><p>${esc(e.text)}</p></li>`).join('')}</ul>
         <h3 class="g-h">Eğitim & Sertifikalar</h3>
         <ul class="g-exp">${P.education.map(e => `<li><b>${esc(e.title)}</b><span>${esc(e.years)} · ${esc(e.place)}</span></li>`).join('')}</ul>
-        <div class="g-actions">${btnA('E-posta gönder', `href="mailto:${esc(P.email)}"`)}${btnB}</div>
       </div>`;
   }
 
   function contactScreen() {
     return `
       <div class="g-visual"><div class="g-mailbox" aria-hidden="true">@</div></div>
+      <div class="g-actions">${btnA('E-posta gönder', `href="mailto:${esc(P.email)}"`)}${btnB}</div>
       <div class="g-info">
         <span class="g-cat">İletişim</span>
         <h2 class="g-title">Hadi konuşalım!</h2>
@@ -498,7 +502,6 @@
           <li><span>GitHub</span><a href="${esc(P.github)}" target="_blank" rel="noopener">github.com/BugraYetis</a></li>
           <li><span>LinkedIn</span><a href="${esc(P.linkedin)}" target="_blank" rel="noopener">Buğra Yetiş</a></li>
         </ul>
-        <div class="g-actions">${btnA('E-posta gönder', `href="mailto:${esc(P.email)}"`)}${btnB}</div>
       </div>`;
   }
 
@@ -510,6 +513,7 @@
       <div class="g-visual"><div class="g-level">
         <span>SEVİYE</span><b>${Math.round(avg / 10)}</b><i>${all.length} yetenek · ort. %${avg}</i>
       </div></div>
+      <div class="g-actions">${btnB}</div>
       <div class="g-info">
         <span class="g-cat">Beceriler</span>
         <h2 class="g-title">Neler yapabilirim?</h2>
@@ -519,18 +523,18 @@
           <ul class="g-stats">${g.items.map(([n, v]) => `
             <li><span>${esc(n)}</span><i style="--v:${v}%"></i><b>${v}</b></li>`).join('')}
           </ul>`).join('')}
-        <div class="g-actions">${btnB}</div>
       </div>`;
   }
 
   function openGame(c) {
     shotIdx = 0;
+    shotVer = 2;
     game.style.setProperty('--c', c.color);
     gameInner.innerHTML =
       c.kind === 'about'   ? aboutScreen() :
       c.kind === 'contact' ? contactScreen() :
       c.kind === 'skills'  ? skillsScreen() :
-      projectScreen(c, PROJECTS[c.id]);
+      projectScreen(c, versionOf(PROJECTS[c.id]));
     game.scrollTop = 0;
     game.hidden = false;
     fitPreview();
@@ -597,7 +601,7 @@
   }
 
   function showShot(i) {
-    const p = PROJECTS[CARTS[idx].id];
+    const p = versionOf(PROJECTS[CARTS[idx].id]);
     const slides = slidesOf(p);
     if (!slides || slides.length < 2) return;
     shotIdx = (i + slides.length) % slides.length;
@@ -607,14 +611,23 @@
     sfx.blip();
   }
 
+  // v1 / v2 butonları: görseller ve yazı seçilen sürüme geçer
+  function showVersion(n) {
+    const c = CARTS[idx];
+    shotVer = n;
+    shotIdx = 0;
+    gameInner.innerHTML = projectScreen(c, versionOf(PROJECTS[c.id]));
+    game.scrollTop = 0;
+    gameInner.querySelector(`[data-ver="${n}"]`).focus({ preventScroll: true });
+    sfx.select();
+  }
+
   gameInner.addEventListener('click', e => {
-    const t = e.target.closest('[data-eject],[data-shot],[data-next-shot],[data-copy]');
+    const t = e.target.closest('[data-eject],[data-ver],[data-shot],[data-next-shot],[data-copy]');
     if (!t) return;
     if (t.hasAttribute('data-eject')) return eject();
-    if (t.hasAttribute('data-shot')) {
-      if (t.matches('.g-copy')) $('#shot').scrollIntoView({ block: 'center', behavior: 'smooth' });
-      return showShot(+t.dataset.shot);
-    }
+    if (t.hasAttribute('data-ver')) return showVersion(+t.dataset.ver);
+    if (t.hasAttribute('data-shot')) return showShot(+t.dataset.shot);
     if (t.hasAttribute('data-next-shot')) { e.preventDefault(); return showShot(shotIdx + 1); }
     if (t.hasAttribute('data-copy')) {
       navigator.clipboard?.writeText(t.dataset.copy).then(() => {

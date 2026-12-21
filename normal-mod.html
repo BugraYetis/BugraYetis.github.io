@@ -744,6 +744,42 @@
     }
     .mobile-detail-screens.is-wide .mobile-detail-screen { width: min(460px, 80vw); }
 
+    /* İçerik sayfası: üstte ortada görsel, altında butonlar, en altta yazılar */
+    .mobile-detail-close { height: 0; padding: 0; }
+    .mobile-detail-close button { margin: 1.2rem 1.5rem 0 0; background: rgba(17,17,31,.85); }
+    .detail-stage { padding: 2.2rem 5rem 0; text-align: center; }
+    .detail-shot {
+      display: block; margin: 0 auto; padding: 0;
+      background: none; cursor: pointer; overflow: hidden;
+      border: 2px solid var(--border); border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      max-width: 100%;
+      transition: border-color .2s;
+    }
+    .detail-shot:hover { border-color: var(--accent); }
+    .detail-shot img { display: block; height: 58vh; width: auto; max-width: 100%; object-fit: contain; }
+    .detail-dots { display: flex; justify-content: center; gap: .5rem; margin-top: 1.1rem; }
+    .detail-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); cursor: pointer; }
+    .detail-dots button.on { background: var(--accent); }
+    .detail-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 1.2rem 0 2.2rem; }
+    .detail-actions button {
+      padding: .7rem 1.3rem; border-radius: 100px; cursor: pointer;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      color: #fff; font: inherit; font-size: .88rem; font-weight: 600;
+      transition: background .2s, border-color .2s;
+    }
+    .detail-actions button:hover { border-color: var(--accent); }
+    .detail-actions button.on { background: var(--accent); border-color: var(--accent); }
+    .mobile-detail-header { justify-content: center; }
+    .mobile-detail-body { max-width: 860px; margin: 0 auto; padding-bottom: 1.5rem; }
+    .mobile-detail-body .mobile-detail-desc { max-width: none; }
+    .mobile-detail-body .mobile-detail-section-title { text-align: center; }
+    .mobile-detail-body .mobile-detail-tags { justify-content: center; }
+    @media (max-width: 700px) {
+      .detail-stage { padding: 4.6rem 1.2rem 0; }
+      .detail-shot img { height: auto; max-height: 56vh; }
+    }
+
     /* Image lightbox (clicking a screenshot) */
     .img-lightbox {
       position: fixed; inset: 0;
@@ -767,6 +803,7 @@
       transform: scale(.92);
       transition: transform .25s ease;
     }
+    .img-lightbox.is-wide .img-lightbox-img { max-width: min(1100px, 120vh); }
     .img-lightbox.active .img-lightbox-img { transform: scale(1); }
     .img-lightbox-img img { width: 100%; height: auto; display: block; }
     .img-lightbox-close {
@@ -1217,6 +1254,7 @@
     <div class="mobile-detail-bg" onclick="closeDetail()"></div>
     <div class="mobile-detail-wrapper">
       <div class="mobile-detail-close"><button onclick="closeDetail()">✕</button></div>
+      <div class="detail-stage" id="detailStage"></div>
       <div class="mobile-detail-header" id="detailHeader"></div>
       <div class="mobile-detail-body" id="detailBody"></div>
     </div>
@@ -3123,9 +3161,36 @@
     const detailHeader = document.getElementById('detailHeader');
     const detailBody = document.getElementById('detailBody');
 
+    const detailStage = document.getElementById('detailStage');
+    let detailKey = '', detailIndex = 0, detailVer = 2;
+
+    // v2'si olan içerikte seçili sürümün metin ve görsellerini verir
+    function detailView() {
+      const app = appData[detailKey];
+      return app.v2 && detailVer === 2 ? { ...app, ...app.v2, subtitle: app.v2.title } : app;
+    }
+
     function openDetail(appKey) {
-      const app = appData[appKey];
-      if (!app) return;
+      if (!appData[appKey]) return;
+      detailKey = appKey;
+      detailVersion(2);
+      mobileDetail.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function detailVersion(ver) {
+      detailVer = ver;
+      detailIndex = 0;
+      const app = detailView();
+      const many = app.screens.length > 1;
+      detailStage.innerHTML = `
+        <button type="button" class="detail-shot" aria-label="Görseli büyüt" onclick="openImgLightbox('${detailKey}', detailIndex)"><img id="detailShotImg" src="${app.screens[0]}" alt="${app.name} ekran görüntüsü"></button>
+        ${many ? `<div class="detail-dots">${app.screens.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Görsel ${i + 1}" onclick="detailShot(${i})"></button>`).join('')}</div>` : ''}
+        <div class="detail-actions">
+          ${many ? '<button type="button" onclick="detailShot(detailIndex - 1)">‹ Önceki</button><button type="button" onclick="detailShot(detailIndex + 1)">Sonraki görsel ›</button>' : ''}
+          ${app.v2 ? [2, 1].map(n => `<button type="button" class="${n === ver ? 'on' : ''}" aria-pressed="${n === ver}" onclick="detailVersion(${n})">v${n}</button>`).join('') : ''}
+        </div>
+      `;
       detailHeader.innerHTML = `
         <div class="mobile-detail-icon" style="${app.iconStyle}">${app.iconText}</div>
         <div>
@@ -3139,25 +3204,15 @@
         <div class="mobile-detail-tags">
           ${app.tags.map(t => `<span class="mobile-detail-tag">${t}</span>`).join('')}
         </div>
-        <p class="mobile-detail-section-title">Ekran Görüntüleri</p>
-        <div class="mobile-detail-screens${app.wide ? ' is-wide' : ''}">
-          ${app.screens.map((s, i) => `<div class="mobile-detail-screen" onclick="openImgLightbox('${appKey}',${i})"><img src="${s}" alt="" loading="lazy"></div>`).join('')}
-        </div>
-        ${app.v2 ? `
-        <p class="mobile-detail-section-title" id="detailV2" style="margin-top:2.5rem;">Yeni Sürüm</p>
-        <h3 style="font-size:1.3rem;margin-bottom:.8rem;">${app.v2.title}</h3>
-        <p class="mobile-detail-desc">${app.v2.desc}</p>
-        <div class="mobile-detail-tags">
-          ${app.v2.tags.map(t => `<span class="mobile-detail-tag">${t}</span>`).join('')}
-        </div>
-        <p class="mobile-detail-section-title">v2 Ekran Görüntüleri</p>
-        <div class="mobile-detail-screens${app.wide ? ' is-wide' : ''}">
-          ${app.v2.screens.map((s, i) => `<div class="mobile-detail-screen" onclick="openImgLightbox('${appKey}',${app.screens.length + i})"><img src="${s}" alt="" loading="lazy"></div>`).join('')}
-        </div>` : ''}
       `;
-      mobileDetail.classList.add('active');
-      document.body.style.overflow = 'hidden';
       mobileDetail.querySelector('.mobile-detail-wrapper').scrollTop = 0;
+    }
+
+    function detailShot(i) {
+      const list = detailView().screens;
+      detailIndex = (i + list.length) % list.length;
+      document.getElementById('detailShotImg').src = list[detailIndex];
+      detailStage.querySelectorAll('.detail-dots button').forEach((d, j) => d.classList.toggle('on', j === detailIndex));
     }
 
     function closeDetail() {
@@ -3177,7 +3232,8 @@
 
     function openImgLightbox(appKey, index) {
       lbAppKey = appKey;
-      lbImages = appData[appKey].screens.concat(appData[appKey].v2 ? appData[appKey].v2.screens : []);
+      lbImages = detailView().screens;
+      imgLB.classList.toggle('is-wide', !!appData[appKey].wide);
       lbIndex = index;
       updateImgLightbox();
       imgLB.classList.add('active');
@@ -3203,6 +3259,8 @@
       }
       if (mobileDetail.classList.contains('active')) {
         if (e.key === 'Escape') closeDetail();
+        if (e.key === 'ArrowLeft') detailShot(detailIndex - 1);
+        if (e.key === 'ArrowRight') detailShot(detailIndex + 1);
       }
     });
 

@@ -120,21 +120,13 @@ window.PROJECTS = [
       "assets/photobooth/3.jpg",
       "assets/photobooth/4.jpg",
       "assets/photobooth/5.jpg",
-      "assets/photobooth/6.jpg",
-      "assets/photobooth-v2/1.jpg",
-      "assets/photobooth-v2/2.jpg",
-      "assets/photobooth-v2/3.jpg",
-      "assets/photobooth-v2/4.jpg",
-      "assets/photobooth-v2/5.jpg",
-      "assets/photobooth-v2/6.jpg",
-      "assets/photobooth-v2/7.jpg",
-      "assets/photobooth-v2/8.jpg"
+      "assets/photobooth/6.jpg"
     ],
     "v2": {
       "title": "Photobooth v2 — MAE Fun Booth",
       "desc": "Photobooth'un yeni sürümü, iPad'i markalı bir etkinlik fotoğraf kabinine dönüştürüyor. Etkinlik stüdyosunda her etkinliğin adı, renkleri, logoları ve arka planları ayrı tutuluyor; zip ya da klasörden otomatik doldurulabiliyor. Misafir canlı önizlemede arka planın önüne yerleştiriliyor ya da görselin içindeki bir pencerede görünüyor. USB ile bağlanan Sony a6500 veya iPad kamerasıyla çekim, emoji ve metin katmanları, DNP yazıcıdan ve AirPrint ile baskı, AirDrop ve her telefona QR kodla indirme destekleniyor. Ekip ayarları misafirlere kilitli; booth sayacı çekilen ve basılan fotoğrafları etkinlik bazında gösteriyor, 5 dakika boş kalınca \"Tap to start\" ekranı geliyor.",
       "tags": ["iPadOS 17+", "Sony a6500 (USB)", "Canlı Arka Plan Değiştirme", "DNP Baskı", "AirPrint", "AirDrop", "QR ile İndirme", "Event Studio", "Booth Sayacı"],
-      "from": 6
+      "tablet": [1, 2, 3, 4, 5, 6, 7, 8].map(i => `assets/photobooth-v2/${i}.jpg`)
     },
     "platform": "iPadOS"
   },
