@@ -1340,6 +1340,36 @@ Object.assign(window.PROFILE, {
           84
         ]
       ]
+    },
+    {
+      "icon": "📷",
+      "title": "Etkinlik & Prodüksiyon",
+      "items": [
+        [
+          "Etkinlik Çekimleri",
+          84
+        ],
+        [
+          "Etkinlik Fotoğraflarının Düzenlenmesi",
+          88
+        ],
+        [
+          "Etkinlik Ekranlarının Kurulumu ve Ayarlanması",
+          84
+        ],
+        [
+          "Etkinliğe Özel Tasarım Üretimi",
+          90
+        ],
+        [
+          "Etkinliğe Özel Web Sayfaları",
+          90
+        ],
+        [
+          "Etkinliğe Özel Formlar (Kayıt / LCV)",
+          88
+        ]
+      ]
     }
   ],
   "education": [
