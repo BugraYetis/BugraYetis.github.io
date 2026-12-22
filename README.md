@@ -20,7 +20,7 @@
 
 İki modlu kişisel portfolyom:
 
-- **Normal Mod**: 45+ projenin kartları, mobil uygulamalar, beceriler, deneyim ve iletişim tek sayfada.
+- **Normal Mod**: 47+ projenin kartları, mobil uygulamalar, beceriler, deneyim ve iletişim tek sayfada.
 - **Adventure Mode**: Projeleri bir oda içinde kartuş takar gibi gezdiğin, arcade oyunları ve sürüklenebilir objeler olan oyunlaştırılmış bir arayüz.
 
 Etkinlik galerileri, giriş ekranı ve 3D vitrin gibi bazı projeler KVKK gereği isim, fotoğraf ve logo yerine yer tutucularla çalışan demo sürümleriyle yayında.

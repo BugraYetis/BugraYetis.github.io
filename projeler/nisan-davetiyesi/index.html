@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Beyza &amp; Ahmet">
+<meta property="og:title" content="Beyza &amp; Ahmet · Nişan Davetiyesi">
+<meta property="og:description" content="Bu özel günümüzde sizi de aramızda görmekten mutluluk duyarız.">
+<meta property="og:url" content="https://bugrayetis.github.io/projeler/nisan-davetiyesi/">
+<meta property="og:image" content="https://bugrayetis.github.io/projeler/nisan-davetiyesi/davet-onizleme.jpg">
+<meta property="og:image:secure_url" content="https://bugrayetis.github.io/projeler/nisan-davetiyesi/davet-onizleme.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beyza &amp; Ahmet nişan davetiyesi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="image_src" href="https://bugrayetis.github.io/projeler/nisan-davetiyesi/davet-onizleme.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Beyza &amp; Ahmet · Nişan Davetiyesi</title>
+<meta name="description" content="Bu özel günümüzde sizi de aramızda görmekten mutluluk duyarız.">
+
+<meta name="theme-color" content="#24387d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="lacivert/kapak.jpg" fetchpriority="high">
+<!-- yazı tipleri sayfayı bekletmeden yüklenir -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Pinyon+Script&display=swap">
+<link id="fontCss" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* =========================================================
+   RENKLER
+   ========================================================= */
+:root{
+  --bg:#24387d;        /* kart zemini (arka plan görseliyle aynı ton) */
+  --bg-2:#2b3f80;      /* açık ton */
+  --emboss:#98afe4;    /* kabartma çiçek dolgusu */
+  --line:#c3d0f2;      /* çerçeve çizgisi */
+  --line-2:#7f95cf;
+  --ink:#ffffff;       /* yazı */
+  --ink-2:#ffffff;     /* ikincil yazı */
+  --btn:#2b3f80;
+  --serif:"Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --script:"Pinyon Script", "Snell Roundhand", Georgia, serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#142050;overflow:hidden}
+body{font-family:var(--serif);font-style:italic;font-variant-numeric:lining-nums;color:var(--ink);display:flex;justify-content:center;align-items:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- Kart (telefonda tam ekran) ---------- */
+.card{
+  --w:min(100vw, 460px);           /* kart genişliği */
+  position:relative;width:var(--w);height:100vh;height:100dvh;overflow:hidden;background:#24387d;
+}
+@media (min-width:600px){           /* bilgisayarda telefon gibi ortada */
+  .card{--w:min(46vh, 460px);height:calc(100vh - 32px);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+}
+
+/* iç sayfa süsleri: kapak hazır olduktan sonra iner */
+.card.ready{--rozet:url("lacivert/rozet-2.png");--sayac:url("lacivert/sayac-2.png")}
+
+/* ---------- Arka plan görseli ----------
+   Görsel 941x1672. Üst (kemer + çiçekler) ve alt (çiçekler) kısımları oranı bozulmadan
+   kalır, sadece aradaki düz çizgili kısım uzar → her telefon boyunda çerçeve tam oturur. */
+.bg{
+  position:absolute;inset:0;pointer-events:none;
+  border-style:solid;border-color:transparent;
+  border-width:calc(var(--w) * .7107) 0 calc(var(--w) * .8352) 0;
+  border-image:url("lacivert/arka-plan-2.jpg") 40% 0 47% 0 fill / calc(var(--w) * .7107) 0 calc(var(--w) * .8352) 0 stretch;
+}
+
+/* ---------- Beyaz ışık yansımaları ---------- */
+.shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(110% 55% at 12% -5%, rgba(255,255,255,.30), transparent 60%),
+             radial-gradient(80% 45% at 105% 105%, rgba(255,255,255,.20), transparent 60%),
+             radial-gradient(60% 35% at 50% 45%, rgba(220,232,255,.10), transparent 70%);
+  mix-blend-mode:screen}
+/* uzaktan tutulan fener gibi: çok silik, yumuşak bir ışık lekesi yavaşça gezinir */
+.shine::after{content:"";position:absolute;left:-35%;top:-15%;width:120%;height:75%;pointer-events:none;will-change:transform,opacity;
+  background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(225,235,255,.15) 40%,rgba(225,235,255,.05) 70%,transparent 100%);
+  animation:torch 16s ease-in-out infinite alternate}
+@keyframes torch{
+  0%{transform:translate(0,0) scale(1);opacity:.8}
+  30%{transform:translate(38%,22%) scale(1.08);opacity:1}
+  60%{transform:translate(12%,58%) scale(.95);opacity:.85}
+  100%{transform:translate(52%,82%) scale(1.05);opacity:.9}}
+.shine i{position:absolute;width:var(--s,10px);height:var(--s,10px);opacity:0;animation:twinkle var(--d,4s) ease-in-out var(--l,0s) infinite;
+  background:radial-gradient(circle,#fff 0 12%,rgba(255,255,255,.5) 22%,transparent 60%)}
+.shine i::before,.shine i::after{content:"";position:absolute;left:50%;top:50%;width:260%;height:1.5px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#fff,transparent)}
+.shine i::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
+.gate .shine{z-index:2}
+
+/* ---------- Sayfalar ---------- */
+.pages{position:absolute;inset:0}
+.page{
+  position:absolute;inset:0;
+  padding:calc(var(--w) * .28) calc(var(--w) * .13) calc(var(--w) * .087 + 176px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  opacity:0;visibility:hidden;transition:opacity .6s ease, visibility 0s linear .6s;
+}
+.page.on{opacity:1;visibility:visible;transition:opacity .7s ease .15s, visibility 0s}
+.rv{opacity:0;transform:translateY(14px);filter:blur(3px);transition:opacity .9s ease, transform .9s ease, filter .9s ease}
+.page.on .rv{opacity:1;transform:none;filter:none;transition-delay:calc(.35s + var(--i,0) * .16s)}
+
+.eyebrow{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2)}
+.divider{display:flex;align-items:center;gap:8px;color:var(--line);margin:12px auto}
+.divider::before,.divider::after{content:"";width:46px;height:1px;background:currentColor}
+.divider i{width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor;display:block}
+.p{font-size:19.5px;line-height:1.45;color:var(--ink-2)}
+/* süslü ayraç: ── ✦ ── */
+/* Kabartma süs görselleri (lacivert/ klasörü) */
+.flourish{display:block;width:min(78%,250px);height:auto;margin:12px auto;filter:drop-shadow(0 1px 1px rgba(3,6,20,.35))}
+.ital{font-style:italic}
+.invite{font-size:24px;line-height:1.35;color:#fff}
+
+/* 1 - İsimler */
+.names-big{font-family:var(--script);font-size:70px;font-weight:400;line-height:1.05;letter-spacing:0}
+.names-big .ve{display:block;font-family:var(--serif);font-style:italic;font-size:27px;color:var(--ink-2);margin:2px 0 4px;font-weight:400}
+/* 2 - Davet metni */
+.names-row{font-family:var(--script);font-size:46px;font-weight:400}
+.names-row .ve{font-family:var(--serif);font-style:italic;font-size:25px;color:var(--ink-2);margin:0 8px}
+.families{display:flex;align-items:stretch;justify-content:center;gap:14px;margin-top:8px;width:100%}
+.families > div:not(.sep){flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.families small{font-size:11px;letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase}
+.families .sep{width:1px;background:var(--line)}
+.families b{display:block;font-weight:500;font-size:19.5px;line-height:1.2}
+.families span{font-size:13px;letter-spacing:.25em;color:var(--ink-2)}
+
+/* 3 - Tarih */
+.medallion{position:relative;isolation:isolate;width:196px;height:300px;padding-top:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.medallion > img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.medallion .day{font-size:90px;line-height:1;font-weight:500}
+.medallion .mon{font-size:18px;letter-spacing:.35em;margin-top:6px}
+.medallion .yr{font-size:16px;letter-spacing:.3em;color:var(--ink-2);margin-top:14px}
+.pills{display:flex;gap:10px;margin-top:16px}
+.pill{display:grid;place-items:center;width:150px;height:47px;padding:0 26px;background:var(--rozet,none) center/100% 100% no-repeat;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.pill.big{font-size:24px;letter-spacing:.06em}
+/* 4 - Konum */
+.title{font-family:var(--script);font-size:50px;font-weight:400}
+.map{position:relative;width:min(188px,84%,22dvh);aspect-ratio:600/973;margin:10px auto 6px}
+.map > img{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.map .hole{position:absolute;left:14%;right:14%;top:10%;bottom:6.5%;overflow:hidden;border-radius:50% 50% 4px 4px / 24% 24% 4px 4px;background:#2e4590}
+.map iframe{position:absolute;left:-170px;right:-170px;top:-140px;bottom:-140px;width:calc(100% + 340px);height:calc(100% + 280px);border:0;filter:saturate(.7) hue-rotate(8deg) brightness(.97)}
+.venue-badge{flex-shrink:0;display:grid;place-items:center;width:270px;height:82px;padding:0 48px;white-space:nowrap;background:var(--rozet,none) center/100% 100% no-repeat;font-size:18.5px;font-weight:500;line-height:1.15}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:6px 22px 6px 6px;border-radius:999px;
+  font-size:13.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#3c539c 0%,#2a3e80 55%,#1f2f68 100%);border:1px solid #7f95cf;
+  box-shadow:inset 0 1px 0 rgba(200,214,250,.5), inset 0 -2px 5px rgba(3,6,20,.35), 0 4px 12px rgba(3,6,20,.5), 0 0 0 4px rgba(28,43,96,.8), 0 0 0 5px rgba(127,149,207,.6);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-ghost:active{transform:translateY(1px) scale(.98)}
+.btn-ghost .pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#d3ddf7);color:#24387d;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 3px rgba(3,6,20,.5)}
+.btn-ghost .pin svg{width:15px;height:15px}
+.btn-ghost .arr{font-size:14px;letter-spacing:0;margin-left:-2px;opacity:.8}
+
+/* 5 - Geri sayım */
+.cd-big{font-size:110px;line-height:1;font-weight:500}
+.cd-wrap{display:grid;place-items:center;width:230px;aspect-ratio:560/576;margin-top:8px;background:var(--sayac,none) center/contain no-repeat}
+.cd-wrap .cd-big{font-size:86px;margin-top:6px}
+.cd-row{display:flex;gap:26px;margin-top:10px}
+.cd-row div{display:flex;flex-direction:column;align-items:center}
+.cd-row b{font-size:34px;font-weight:500;font-variant-numeric:tabular-nums}
+.cd-row span{font-size:12px;letter-spacing:.25em;color:var(--ink-2);text-transform:uppercase}
+
+/* 6 - Günün çizgisi */
+.badge{display:grid;place-items:center;width:230px;height:72px;padding:0 44px;margin-bottom:16px;background:var(--rozet,none) center/100% 100% no-repeat;font-size:22px;font-style:italic;line-height:1.1}
+.list{display:flex;flex-direction:column;align-items:center;gap:4px}
+.list .item{padding:6px 0}
+.list .item small{display:block;font-size:11px;letter-spacing:.3em;color:var(--ink-2)}
+.list .item b{display:block;font-size:23px;font-weight:500}
+.list .item em{display:block;font-size:14px;color:var(--ink-2)}
+.list .dot{width:5px;height:5px;border-radius:50%;background:var(--line);opacity:.8}
+
+
+/* 7 - Kapanış */
+.closing .script{font-family:var(--script);font-size:30px;color:var(--ink-2)}
+
+/* ---------- Alt kontroller ---------- */
+.card{--ctl:calc(var(--w) * .087 + 22px + env(safe-area-inset-bottom, 0px))}
+.next{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--ctl) + 104px);z-index:5;
+  display:flex;align-items:center;gap:6px;pointer-events:none;white-space:nowrap;text-align:left;
+  padding:5px 12px 5px 9px;border-radius:999px;border:1px solid rgba(214,224,250,.7);outline:1px solid rgba(214,224,250,.28);outline-offset:3px;
+  background:rgba(20,32,80,.45);box-shadow:0 4px 14px rgba(5,10,35,.3);
+  font-size:12.5px;font-style:italic;line-height:1.15;letter-spacing:0;color:#fff;
+  animation:breathe 2.4s ease-in-out infinite;
+}
+.next svg{width:15px;height:15px;flex:none}
+.card[data-page="konum"] .next{bottom:calc(var(--ctl) + 50px)}
+@keyframes breathe{50%{opacity:.7}}
+.back{position:absolute;left:calc(50% - 98px);bottom:calc(var(--ctl) + 16px);z-index:5;width:36px;height:36px;line-height:1;border-radius:50%;border:1px solid var(--line-2);font-size:18px;color:var(--ink-2);opacity:0;pointer-events:none;transition:opacity .4s}
+.back.show{opacity:1;pointer-events:auto}
+.music{position:absolute;right:calc(var(--w) * .13);bottom:var(--ctl);z-index:5;width:38px;height:38px;border-radius:50%;background:#142050;color:#fff;display:grid;place-items:center}
+.music svg{width:16px;height:16px}
+.music.playing svg{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{position:absolute;bottom:calc(var(--ctl) + 30px);left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:all .4s}
+.dots i.on{width:16px;border-radius:3px;background:var(--line)}
+
+/* ---------- Kapı (açılış) ---------- */
+.gate{position:absolute;inset:0;z-index:20;cursor:pointer;background:#24387d url("lacivert/kapak.jpg") center/cover no-repeat;transition:opacity 1.1s ease, filter 1.1s ease}
+.gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gate::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(5,9,30,.75));pointer-events:none;transition:opacity .6s}
+.gate-hint{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom, 0px));z-index:3;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(3,6,20,.7);transition:opacity .6s}
+.gate-hint b{display:block;font-family:var(--script);font-weight:400;font-size:50px;line-height:1.1;margin-bottom:8px;opacity:0;transition:opacity .5s}
+.gate-hint b.show{opacity:1}
+.gate-hint span{font-size:14px;letter-spacing:.35em;text-transform:uppercase;animation:breathe2 2s ease-in-out infinite}
+@keyframes breathe2{50%{opacity:.45}}
+.gate.open .gate-hint,.gate.open::after{opacity:0}
+.gate.fade{opacity:0;pointer-events:none}
+.gate.gone{display:none}
+
+@media (max-height:700px){
+
+  .page{padding-top:calc(var(--w) * .24);padding-bottom:calc(var(--w) * .087 + 128px)}
+  .next{bottom:calc(var(--ctl) + 62px);font-size:11.5px;padding:4px 11px 4px 8px}
+  .dots{bottom:calc(var(--ctl) + 14px)}.back{bottom:calc(var(--ctl) + 1px)}
+  .p{font-size:17.5px}.invite{font-size:21px}.title{font-size:44px}.names-row{font-size:42px}
+
+  .names-big{font-size:54px}.cd-wrap{width:190px}.cd-wrap .cd-big{font-size:70px}.medallion{transform:scale(.85);margin:-8px 0 -20px}
+  .map{width:116px;margin:4px auto 2px}.venue-badge{width:230px;height:64px;font-size:16px}.btn-ghost{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<main class="card" id="card">
+
+  <div class="bg" aria-hidden="true"></div>
+  <div class="shine" aria-hidden="true"></div>
+
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <div class="pages" id="pages">
+
+    <!-- 1 · İsimler -->
+    <section class="page" data-name="isimler">
+      <img class="flourish rv" style="--i:0" src="lacivert/ayrac-2.png" alt="">
+      <h1 class="names-big rv" style="--i:1"><span data-k="bride"></span><span class="ve">ve</span><span data-k="groom"></span></h1>
+      <img class="flourish rv" style="--i:2" src="lacivert/ayrac-2.png" alt="">
+    </section>
+
+    <!-- 2 · Davet metni + aileler -->
+    <section class="page" data-name="davet">
+      <h2 class="names-row rv" style="--i:0"><span data-k="bride"></span><span class="ve">ve</span><span data-k="groom"></span></h2>
+      <img class="flourish rv" style="--i:1" src="lacivert/ayrac-2.png" alt="">
+      <p class="p invite rv" style="--i:2" data-k="inviteText"></p>
+    </section>
+
+    <!-- 3 · Tarih -->
+    <section class="page" data-name="tarih">
+      <p class="eyebrow rv" style="--i:0;margin-bottom:10px">Tarih</p>
+      <div class="medallion rv" style="--i:1">
+        <img data-src="lacivert/madalyon-2.png" alt="">
+        <div class="day" data-k="day"></div>
+        <div class="mon" data-k="month"></div>
+        <div class="divider" style="margin:6px auto 0"><i></i></div>
+        <div class="yr" data-k="year"></div>
+      </div>
+      <div class="pills rv" style="--i:2">
+        <div class="pill" data-k="weekday"></div>
+        <div class="pill big" data-k="time"></div>
+      </div>
+    </section>
+
+    <!-- 4 · Geri sayım -->
+    <section class="page" data-name="geri-sayim">
+      
+      <div class="cd-wrap rv" style="--i:1"><div class="cd-big" id="cdDays">0</div></div>
+      <p class="eyebrow rv" style="--i:1;margin:4px 0 14px">Gün</p>
+      <div class="cd-row rv" style="--i:3">
+        <div><b id="cdH">00</b><span>Saat</span></div>
+        <div><b id="cdM">00</b><span>Dakika</span></div>
+        <div><b id="cdS">00</b><span>Saniye</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Kontroller -->
+  <button class="back" id="back" aria-label="Geri">‹</button>
+  <div class="next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a5 5 0 0 1-4.2-2.3L4.5 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/><path d="M5 4.5 3.5 3M12 1.5V0M19 4.5 20.5 3" opacity=".6"/></svg><span id="nextText">Devam için ekrana dokunun</span></div>
+  <button class="music" id="music" aria-label="Müzik">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+  <audio id="audio" loop preload="none"></audio>
+
+  <!-- Açılış videosu -->
+  <div class="gate" id="gate" role="button" aria-label="Davetiyeyi aç" tabindex="0">
+    <div class="shine" aria-hidden="true"></div>
+    <video id="gateVideo" muted playsinline webkit-playsinline preload="auto" src="lacivert/acilis-2.mp4"></video>
+    <div class="gate-hint"><b id="gateNames"></b><span>Açmak için dokunun</span></div>
+  </div>
+</main>
+
+<script>
+/* =========================================================
+   DAVETİYE BİLGİLERİ — sadece burayı düzenleyin
+   ========================================================= */
+const DAVET = {
+  bride: "Beyza",
+  groom: "Ahmet",
+  date:  "2027-06-12T19:00:00+03:00",          // örnek tarih
+
+  inviteText: "Bu özel günümüzde sizi de<br>aramızda görmekten<br>mutluluk duyarız",
+  music: "",
+  musicStart: 0,         // şarkının başındaki sessiz kısmı atla (saniye)
+};
+</script>
+
+<script>
+(() => {
+  const D = DAVET;
+  const when = new Date(D.date);
+  const months = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  const days = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  // Tarihi Türkiye saatiyle göster (ziyaretçi başka saat diliminde olsa da)
+  const tr = new Date(when.getTime() + (3*60 + when.getTimezoneOffset())*60000);
+  const pad = n => String(n).padStart(2,"0");
+  const vals = {
+    ...D,
+    day: pad(tr.getDate()),
+    month: months[tr.getMonth()].toLocaleUpperCase("tr-TR"),
+    year: tr.getFullYear(),
+    weekday: days[tr.getDay()],
+    time: pad(tr.getHours()) + "." + pad(tr.getMinutes()),
+    dateLong: `${tr.getDate()} ${months[tr.getMonth()]} ${tr.getFullYear()} · ${days[tr.getDay()]} · ${pad(tr.getHours())}:${pad(tr.getMinutes())}`,
+    dateShort: `${pad(tr.getDate())} ${months[tr.getMonth()].toLocaleUpperCase("tr-TR")} ${tr.getFullYear()}`,
+  };
+  document.querySelectorAll("[data-k]").forEach(el => { el.innerHTML = vals[el.dataset.k] ?? ""; });
+  document.getElementById("gateNames").textContent = `${D.bride} & ${D.groom}`;
+  // İsimler el yazısı fontu hazır olunca belirir (en geç 1,8 sn)
+  const showNames = () => document.getElementById("gateNames").classList.add("show");
+  const fontCss = document.getElementById("fontCss");
+  const waitFont = () => setTimeout(() => document.fonts.load('50px "Pinyon Script"').then(showNames, showNames), 0);
+  if (fontCss.media === "all") waitFont(); else fontCss.addEventListener("load", waitFont, { once:true });
+  setTimeout(showNames, 1800);
+  document.title = `${D.bride} & ${D.groom} · Nişan Davetiyesi`;
+
+
+  // Işık parıltıları (çiçeklerin ve çerçevenin üstünde yanıp sönen beyaz yıldızlar)
+  const spots = [[10,8],[22,4],[6,22],[30,12],[16,30],[4,40],[38,7],[62,9],[86,26],[90,48],[8,62],[78,70],[92,72],[70,84],[86,90],[60,93],[95,85],[50,5]];
+  document.querySelectorAll(".shine").forEach((sh, n) => spots.forEach(([x,y], k) => {
+    const i = document.createElement("i");
+    i.style.cssText = `left:${x + (n ? (k%3-1)*3 : 0)}%;top:${y}%;--s:${8 + (k*7)%9}px;--d:${3 + (k*13)%4}s;--l:${(k*0.73)%4}s`;
+    sh.appendChild(i);
+  }));
+
+  // Sayfalar
+  const pages = [...document.querySelectorAll(".page")];
+  const dots = document.getElementById("dots");
+  pages.forEach(() => dots.appendChild(document.createElement("i")));
+  const nextText = document.getElementById("nextText"), backBtn = document.getElementById("back");
+  let cur = -1, restLoaded = false;
+  // Önce kapak ve video; geri kalan süsler ve müzik onlardan sonra iner
+  function loadRest(){
+    if (restLoaded) return; restLoaded = true;
+    document.getElementById("card").classList.add("ready");
+    document.querySelectorAll("img[data-src]").forEach(im => { im.src = im.dataset.src; });
+    const a = document.getElementById("audio"); if (a.paused) a.preload = "auto";
+  }
+  function go(i){
+    i = Math.max(0, Math.min(pages.length-1, i));
+    if (i === cur) return;
+    pages.forEach((p,k) => p.classList.toggle("on", k === i));
+    [...dots.children].forEach((d,k) => d.classList.toggle("on", k === i));
+    cur = i;
+    if (i > 0) { loadRest(); }
+    card.dataset.page = pages[i].dataset.name;
+    backBtn.classList.toggle("show", i > 0);
+    nextText.textContent = i === pages.length-1 ? "Başa dönmek için dokunun" : "Devam için ekrana dokunun";
+  }
+  // Ekranın herhangi bir yerine dokununca sonraki sayfa (buton, link ve harita hariç)
+  document.getElementById("pages").addEventListener("click", e => {
+    if (e.target.closest("a, button, iframe, .map")) return;
+    go(cur === pages.length-1 ? 0 : cur+1);
+  });
+  backBtn.onclick = () => go(cur-1);
+  addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") go(cur+1);
+    if (e.key === "ArrowLeft"  || e.key === "ArrowUp")   go(cur-1);
+  });
+  let ty = null, tx = null;
+  const card = document.getElementById("card");
+  card.addEventListener("touchstart", e => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; }, {passive:true});
+  card.addEventListener("touchend", e => {
+    if (ty === null || gate.isConnected && !gate.classList.contains("gone")) return;
+    const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) go(cur + (dy < 0 ? 1 : -1));
+    else if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    ty = null;
+  }, {passive:true});
+
+  // Açılış videosu
+  // Video ilk 1 sn kapalı kapıyı gösterip bekler; dokununca kapılar açılır, çerçeve kalınca (4.7 sn) davetiyeye geçer.
+  const HOLD_AT = 1.0, FADE_AT = 4.7;
+  const gate = document.getElementById("gate"), vid = document.getElementById("gateVideo");
+  let finished = false;
+  const finish = () => {
+    if (finished) return; finished = true;
+    gate.classList.add("open", "fade");
+    go(0);
+    setTimeout(() => { gate.classList.add("gone"); vid.pause(); }, 1200);
+  };
+  vid.addEventListener("timeupdate", () => {
+    if (!gate.classList.contains("open") && vid.currentTime >= HOLD_AT) vid.pause();
+    if (gate.classList.contains("open") && vid.currentTime >= FADE_AT) finish();
+  });
+  vid.addEventListener("ended", finish);
+  vid.addEventListener("error", () => { vid.dataset.failed = 1; });
+  if (vid.readyState >= 4) loadRest(); else vid.addEventListener("canplaythrough", loadRest, { once:true });
+  setTimeout(loadRest, 3000);
+  vid.play().catch(() => {});                       // sessiz otomatik oynatma
+  const openGate = () => {
+    if (gate.classList.contains("open")) return;
+    gate.classList.add("open");
+    if (matchMedia("(pointer:coarse)").matches && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    }
+    tryMusic(true);
+    if (vid.dataset.failed) return void setTimeout(finish, 200);
+    vid.play().catch(() => setTimeout(finish, 200));
+    loadRest();
+    const from = vid.currentTime;
+    setTimeout(() => { if (vid.currentTime <= from + .05) finish(); }, 2500);   // yavaş internette video gelmediyse bekletme
+    setTimeout(finish, 7000);                       // video takılırsa yine de aç
+  };
+  gate.addEventListener("click", openGate);
+  gate.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openGate(); });
+  const startAt = new URLSearchParams(location.search).get("sayfa");   // ör. index.html?sayfa=3 → kapıyı atlar
+  if (startAt !== null) { finished = true; vid.pause(); gate.classList.add("open","gone"); go(+startAt - 1); }
+
+  // Müzik
+  const audio = document.getElementById("audio"), musicBtn = document.getElementById("music");
+  if (D.music) audio.src = D.music;
+  const skipSilence = () => { if (D.musicStart && audio.currentTime < D.musicStart) audio.currentTime = D.musicStart; };
+  audio.addEventListener("loadedmetadata", skipSilence);
+  audio.addEventListener("timeupdate", skipSilence);   // başa dönünce de sessiz kısmı atla
+  function tryMusic(fromGate){
+    if (!D.music) return;
+    try { skipSilence(); } catch (e) {}
+    audio.play().then(() => musicBtn.classList.add("playing")).catch(() => {
+      if (!fromGate) musicBtn.style.opacity = .4;
+    });
+  }
+  musicBtn.onclick = () => {
+    if (audio.paused) tryMusic(false); else { audio.pause(); musicBtn.classList.remove("playing"); }
+  };
+  audio.addEventListener("error", () => { musicBtn.style.display = "none"; });
+  if (!D.music) musicBtn.style.display = "none";
+
+  // Geri sayım
+  const $ = id => document.getElementById(id);
+  function tick(){
+    let ms = Math.max(0, when - Date.now());
+    const d = Math.floor(ms/864e5); ms -= d*864e5;
+    const h = Math.floor(ms/36e5);  ms -= h*36e5;
+    const m = Math.floor(ms/6e4);   ms -= m*6e4;
+    const s = Math.floor(ms/1e3);
+    $("cdDays").textContent = d; $("cdH").textContent = pad(h); $("cdM").textContent = pad(m); $("cdS").textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+})();
+</script>
+</body>
+</html>

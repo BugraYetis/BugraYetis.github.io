@@ -817,6 +817,69 @@ window.PROJECTS = [
       }
     ],
     "cover": "assets/covers/mae-panel.jpg"
+  },
+  {
+    "id": "nisan-davetiyesi",
+    "name": "Dijital Nişan Davetiyesi",
+    "subtitle": "Animasyonlu Mobil Davetiye",
+    "category": "Dijital Davetiye",
+    "desc": "Telefonda açılan, animasyonlu bir nişan davetiyesi. Dokununca çiçek kabartmalı kapılar video ile açılıyor, ardından isimler, davet metni, tarih madalyonu ve canlı geri sayım sayfa sayfa geliyor. Kaydırma, dokunma ve klavyeyle gezilebiliyor, yavaş internette videoyu beklemeden açılıyor ve WhatsApp'ta kendi önizleme görseliyle paylaşılıyor. Portfolyodaki sürümde konum, aile bilgileri ve müzik kaldırıldı, tarih örnektir.",
+    "tags": [
+      "JavaScript",
+      "HTML5 Video",
+      "CSS Animasyon",
+      "Geri Sayım",
+      "Mobil Öncelikli",
+      "WhatsApp Önizleme"
+    ],
+    "url": "../projeler/nisan-davetiyesi/index.html",
+    "screens": [
+      {
+        "img": "assets/nisan-davetiyesi/1.jpg",
+        "video": "assets/nisan-davetiyesi/acilis.mp4"
+      },
+      {
+        "img": "assets/nisan-davetiyesi/2.jpg"
+      },
+      {
+        "img": "assets/nisan-davetiyesi/3.jpg"
+      },
+      {
+        "img": "assets/nisan-davetiyesi/4.jpg"
+      },
+      {
+        "img": "assets/nisan-davetiyesi/5.jpg"
+      }
+    ],
+    "cover": "assets/covers/nisan-davetiyesi.jpg"
+  },
+  {
+    "id": "mae-prompter",
+    "name": "MAE Prompter",
+    "subtitle": "Tarayıcıda Çalışan Teleprompter",
+    "category": "Web Uygulaması",
+    "desc": "MAE Reklam Ajansı için geliştirdiğim, kamera karşısında metin okumayı kolaylaştıran ücretsiz teleprompter. Metin yapıştırılıyor ya da .txt dosyasından alınıyor; kayma hızı, yazı boyutu, font, satır aralığı ve renkler ayarlanıyor. Prompter camı için yatay ve dikey aynalama, okuma çizgisi, geri sayım, tam ekran ve klavye kısayolları var. Metin sunucuya gönderilmiyor, yalnızca tarayıcıda saklanıyor. Eski iPad'ler düşünülerek kütüphanesiz ve hafif yazıldı.",
+    "tags": [
+      "Vanilla JS",
+      "Teleprompter",
+      "Fullscreen API",
+      "LocalStorage",
+      "TXT İçe / Dışa Aktarma",
+      "Aynalama",
+      "iPad Uyumlu"
+    ],
+    "url": "../projeler/mae-prompter/index.html",
+    "media": [
+      {
+        "img": "assets/mae-prompter/1.jpg",
+        "fit": true
+      },
+      {
+        "img": "assets/mae-prompter/2.jpg",
+        "fit": true
+      }
+    ],
+    "cover": "assets/covers/mae-prompter.jpg"
   }
 ];
 
@@ -927,6 +990,10 @@ window.CARTRIDGES = [
     line: 'Binlerce etkinlik fotoğrafını düzenleyecek bir stüdyo! Daha yapım aşamasında ama pozumu şimdiden verdim.' },
   { id: 'mae-panel', label: 'MAE Panel', glyph: 'VP', color: '#c9793f',
     line: 'mae.com.tr\'nin kontrol odası! Kim nereden gelmiş, neye bakmış hepsi burada. Ben sadece kartuşlara bakıyorum.' },
+  { id: 'nisan-davetiyesi', label: 'Nişan Daveti', glyph: '💍', color: '#7f95cf',
+    line: 'Çiçekli kapılara dokun, davetiye açılsın! Adresi bana da söylemediler, sürprizmiş.' },
+  { id: 'mae-prompter', label: 'Prompter', glyph: '▶', color: '#d9a066',
+    line: 'Repliklerimi artık unutmuyorum! Metin ekranda akıyor, ben de okuyorum. Üç, iki, bir... Kayıt!' },
   { id: 'contact', kind: 'contact', cover: 'assets/covers/contact.jpg', label: 'İletişim', glyph: '@', color: '#7ee081',
     line: 'Buğra\'ya ulaşmak mı istiyorsun? Bu kartuş seni direkt hatta bağlar.' }
 ];
@@ -1023,6 +1090,22 @@ Object.assign(window.PROFILE, {
         [
           "Görsel Optimizasyonu (AVIF / WebP)",
           80
+        ],
+        [
+          "HTML5 Video / Ses Entegrasyonu",
+          78
+        ],
+        [
+          "Tarayıcı API'leri (Fullscreen / File / LocalStorage)",
+          74
+        ],
+        [
+          "Open Graph / Link Önizleme (WhatsApp)",
+          82
+        ],
+        [
+          "Eski Tarayıcı / iPad Uyumluluğu",
+          70
         ]
       ]
     },
