@@ -10,7 +10,7 @@ window.PROJECTS = [
     "tags": [
       "React Native",
       "Firebase",
-      "AI Wedding Guide",
+      "AI Düğün Rehberi",
       "Bütçe Yönetimi",
       "Davetli Takibi",
       "Push Notifications",
@@ -35,12 +35,12 @@ window.PROJECTS = [
     "tags": [
       "React Native",
       "Offline-First",
-      "SOS Flashlight",
-      "Morse Code",
+      "SOS Fener",
+      "Morse Kodu",
       "GPS",
-      "Emergency Alarm",
-      "Family Tracking",
-      "Local Emergency Numbers"
+      "Acil Alarm",
+      "Aile Takibi",
+      "Yerel Acil Numaralar"
     ],
     "screens": [
       "../mobile/IMG_0254.PNG",
@@ -62,9 +62,9 @@ window.PROJECTS = [
       "AI Rota Planlama",
       "OpenStreetMap",
       "25K+ Kamp Alanı",
-      "Tow Calculator",
-      "Community Routes",
-      "Offline Maps"
+      "Çekme Hesaplayıcı",
+      "Topluluk Rotaları",
+      "Çevrimdışı Haritalar"
     ],
     "screens": [
       "../mobile/IMG_0474.PNG",
@@ -524,7 +524,7 @@ window.PROJECTS = [
       "HTML / CSS",
       "JavaScript",
       "CSS 3D Flip",
-      "Interactive"
+      "İnteraktif"
     ],
     "url": "../projeler/mae_site/index.html",
     "cover": "assets/covers/mae-site.jpg"

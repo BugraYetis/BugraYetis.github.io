@@ -39,10 +39,10 @@
     c.textBaseline = 'middle';
     c.fillStyle = C.amber;
     c.font = `700 ${Math.round(g.W / 14)}px ${FONT}`;
-    c.fillText(title, g.W / 2, g.H / 2 - 14);
+    c.fillText(DIL.t(title), g.W / 2, g.H / 2 - 14);
     c.fillStyle = C.cream;
     c.font = `500 ${Math.round(g.W / 30)}px ${FONT}`;
-    c.fillText(sub, g.W / 2, g.H / 2 + 20);
+    c.fillText(DIL.t(sub), g.W / 2, g.H / 2 + 20);
   }
 
   const DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
@@ -344,14 +344,14 @@
       c.fillText('♥'.repeat(Math.max(0, lives)), 10, 12);
       c.textAlign = 'right';
       c.fillStyle = C.muted;
-      c.fillText(`SEVİYE ${level}`, W - 10, 12);
+      c.fillText(DIL.t(`SEVİYE ${level}`), W - 10, 12);
 
       if (state === 'ready' && ball.stuck) {
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         c.fillStyle = C.cream;
         c.font = `500 15px ${FONT}`;
-        c.fillText(level > 1 ? `Seviye ${level}! Topu atmak için tıkla` : 'Topu atmak için Boşluk ya da tıkla', W / 2, H / 2 + 40);
+        c.fillText(DIL.t(level > 1 ? `Seviye ${level}! Topu atmak için tıkla` : 'Topu atmak için Boşluk ya da tıkla'), W / 2, H / 2 + 40);
       }
       if (state === 'over') banner(c, g, 'OYUN BİTTİ', `Skor ${g.score} · Tekrar için Boşluk / dokun`);
     };

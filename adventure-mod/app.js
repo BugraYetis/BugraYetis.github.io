@@ -19,6 +19,11 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   let idx = 1;
+  // dil değişince sayfa yenilenir; seçili kartuş aynı kalsın
+  try {
+    if (sessionStorage.getItem('dil-degisti')) idx = Math.min(+sessionStorage.getItem('byteKartus') || 1, CARTS.length - 1);
+    sessionStorage.removeItem('dil-degisti');
+  } catch (e) {}
   let phase = 'intro';           // intro | select | busy | game
   let rackShown = false;
   let dragged = false;   // son dokunuş kaydırma mıydı
@@ -102,6 +107,7 @@
   let typing = null;
 
   function say(text) {
+    text = DIL.t(text);
     if (typing) typing.finish(false);
     return new Promise(resolve => {
       let i = 0;
@@ -216,6 +222,7 @@
   function select(i) {
     const n = CARTS.length;
     idx = (i + n) % n;
+    try { sessionStorage.setItem('byteKartus', idx); } catch (e) {}
     layout();
     sfx.select();
     face('wow');

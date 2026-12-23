@@ -6,11 +6,11 @@
 
   /* ================= DİJİTAL SAAT ================= */
   const TZ = 'Europe/Istanbul';
-  const fTime = new Intl.DateTimeFormat('tr-TR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-  const fDate = new Intl.DateTimeFormat('tr-TR', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' });
-  const fDay  = new Intl.DateTimeFormat('tr-TR', { timeZone: TZ, weekday: 'long' });
-  const fMini = new Intl.DateTimeFormat('tr-TR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
-  const upper = s => s.toLocaleUpperCase('tr-TR');
+  const fTime = new Intl.DateTimeFormat(DIL.locale, { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const fDate = new Intl.DateTimeFormat(DIL.locale, { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' });
+  const fDay  = new Intl.DateTimeFormat(DIL.locale, { timeZone: TZ, weekday: 'long' });
+  const fMini = new Intl.DateTimeFormat(DIL.locale, { timeZone: TZ, hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const upper = s => s.toLocaleUpperCase(DIL.locale);
   const clk = ['clkTime', 'clkDate', 'clkDay', 'miniClock'].map(id => document.getElementById(id));
 
   function tickClock() {
